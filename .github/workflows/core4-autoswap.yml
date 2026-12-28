@@ -1,0 +1,122 @@
+name: Core4 autoswap
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Evaluate only; do not create pull requests or issues"
+        required: true
+        type: boolean
+        default: true
+  repository_dispatch:
+    types: [core4-release-published]
+  push:
+    branches: [main]
+    paths: [roster.toml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core4-autoswap
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  plan:
+    name: Evaluate clearance
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Validate roster and board
+        run: |
+          python3 scripts/check_clearance.py --validate
+          python3 scripts/check_clearance.py --check-board
+      - name: Collect evidence and build plan
+        env:
+          GH_TOKEN: ${{ secrets.CORE4_READ_TOKEN || github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/core4"
+          python3 scripts/check_clearance.py --dry-run --output-json "$RUNNER_TEMP/core4/swap_plan.json"
+          {
+            echo "## Core4 evaluation"
+            echo
+            python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); [print("- Slot", d["slot"], d["repo"], d["decision"], ", ".join(d["reasons"])) for d in p["decisions"]]' "$RUNNER_TEMP/core4/swap_plan.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: core4-plan
+          path: ${{ runner.temp }}/core4/swap_plan.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Propose tracking pull request
+    needs: plan
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       github.event_name == 'repository_dispatch' ||
+       (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: core4-plan
+          path: ${{ runner.temp }}/core4
+      - name: Open pull request without merging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_plan.py publish --plan "$RUNNER_TEMP/core4/swap_plan.json" --execute
+
+  kickoff:
+    name: Create approved kickoff issues
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+       github.event_name == 'schedule' ||
+       github.event_name == 'repository_dispatch' ||
+       (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Create missing kickoff issues for merged swaps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_plan.py kickoffs --execute
