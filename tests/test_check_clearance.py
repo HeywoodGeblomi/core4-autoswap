@@ -129,14 +129,19 @@ class ConfigTests(Base):
         self.assertEqual(
             [(s["repo"], s["status"]) for s in r["slots"]],
             [
-                ("HeywoodGeblomi/qwe-lean", "in_progress"),
+                ("HeywoodGeblomi/qwe-lean", "cleared"),
                 ("HeywoodGeblomi/claim-to-formal", "cleared"),
                 ("HeywoodGeblomi/sorry-detect-cli", "cleared"),
-                ("HeywoodGeblomi/qwe-eg-lean", "in_progress"),
+                ("HeywoodGeblomi/qwe-eg-lean", "cleared"),
             ],
         )
+        self.assertEqual(r["slots"][0]["target_tag"], "v0.3.0")
+        self.assertEqual(r["slots"][0]["released_commit"], "434896929633a49611c86cebd1acee70bf0a39fc")
+        self.assertIn("SideBySideGeomBound #print axioms gate", r["slots"][0]["required_checks"])
         self.assertTrue(r["slots"][1]["released_commit"].startswith("0cc6e3a"))
         self.assertTrue(r["slots"][2]["released_commit"].startswith("761fed9"))
+        self.assertEqual(r["slots"][3]["target_tag"], "v1.0.1")
+        self.assertEqual(r["slots"][3]["released_commit"], "bbbeb3e3c2a274078c8b0eeabe56996acbab4162")
         self.assertEqual(r.get("queue", []), [])
         self.assertEqual(
             [h["repo"].split("/")[1] for h in r["history"]],
