@@ -8,14 +8,13 @@ create_kickoff_issues = true
 [[slots]]
 id = 1
 repo = "HeywoodGeblomi/qwe-lean"
-status = "in_progress"
+status = "cleared"
 cycle = 1
 entered_at = "2026-12-28T05:00:00Z"
-# Original exit target was v0.1, but v0.2.0 already exists. The checker routes
-# this regression to human review; Heywood must choose the next release tag.
-target_tag = "v0.1"
+target_tag = "v0.3.0"
+released_commit = "434896929633a49611c86cebd1acee70bf0a39fc"
 visibility = "public"
-required_checks = ["lake build and axiom check", "A32Certs #print axioms gate"]
+required_checks = ["lake build and axiom check", "A32Certs #print axioms gate", "SideBySideGeomBound #print axioms gate"]
 required_rulesets = [28899904]
 spec_files = ["QWE.lean", "lakefile.toml", "lean-toolchain"]
 required_checksums = []
@@ -23,7 +22,7 @@ require_checksums = true
 require_attestation = false
 attestation_assets = []
 pending_actions = []
-notes = "Green CI and axiom gate; QECLean PR remains gated on Heywood's approval."
+notes = "Released v0.3.0 at 4348969 (PR #29); QECLean PR remains gated on Heywood's approval."
 
 [[slots]]
 id = 2
@@ -66,11 +65,11 @@ notes = "Released v0.1.0 at 761fed9 (PR #3)."
 [[slots]]
 id = 4
 repo = "HeywoodGeblomi/qwe-eg-lean"
-status = "in_progress"
+status = "cleared"
 cycle = 1
 entered_at = "2026-12-28T05:00:00Z"
-# Original exit target was v0.1, but v1.0 already exists. Needs a new target.
-target_tag = "v0.1"
+target_tag = "v1.0.1"
+released_commit = "bbbeb3e3c2a274078c8b0eeabe56996acbab4162"
 visibility = "public"
 required_checks = ["lake build and axiom check"]
 required_rulesets = []
@@ -80,7 +79,7 @@ require_checksums = true
 require_attestation = false
 attestation_assets = []
 pending_actions = []
-notes = "Green CI and axiom gate; next release target needs confirmation."
+notes = "Released v1.0.1 at bbbeb3e (PR #7)."
 
 # Ordered backlog: the first [[queue]] entry is promoted first.
 # Heywood has not named the next repositories. Add entries like:
