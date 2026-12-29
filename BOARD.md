@@ -5,25 +5,21 @@
 
 | Slot | Repository | Status | Target | Commit | Review |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [HeywoodGeblomi/qwe-lean](https://github.com/HeywoodGeblomi/qwe-lean) | cleared | `v0.3.1` | `0d7d57f` | `CHECKSUM_MISSING`, `UNRELEASED_COMMITS` |
-| 2 | [HeywoodGeblomi/claim-to-formal](https://github.com/HeywoodGeblomi/claim-to-formal) | cleared | `v0.2.1` | `fac5f56` | `CHECKSUM_MISSING`, `UNPINNED_ACTION` |
+| 1 | [HeywoodGeblomi/swap-distance-lean](https://github.com/HeywoodGeblomi/swap-distance-lean) | in_progress | `v1.4` | — | — |
+| 2 | [HeywoodGeblomi/shulman-cubical-port](https://github.com/HeywoodGeblomi/shulman-cubical-port) | in_progress | `v0.1.0` | — | — |
 | 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | in_progress | `v0.1.0` | — | — |
-| 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | cleared | `v1.0.2` | `77d9e1c` | `CHECKSUM_MISSING` |
+| 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | in_progress | `v0.1.0` | — | — |
 
 ### Notes
 
-- Slot 1: Released v0.3.1 at 0d7d57f (PR #31); QECLean PR remains gated on Heywood's approval.
-- Slot 2: Released v0.2.1 at fac5f56 (PR #17).
+- Slot 1: Prepare swap-distance-lean for release v1.4 under the Core4 clearance gates.
+- Slot 2: Prepare shulman-cubical-port for release v0.1.0 under the Core4 clearance gates.
 - Slot 3: Prepare cw-lean for release v0.1.0 under the Core4 clearance gates.
-- Slot 4: Released v1.0.2 at 77d9e1c (PR #8).
+- Slot 4: Prepare dcl-agent-memory-gate for release v0.1.0 under the Core4 clearance gates.
 
 ## Backlog
 
-| Order | Repository | Target |
-| --- | --- | --- |
-| 1 | [HeywoodGeblomi/swap-distance-lean](https://github.com/HeywoodGeblomi/swap-distance-lean) | `v1.4` |
-| 2 | [HeywoodGeblomi/shulman-cubical-port](https://github.com/HeywoodGeblomi/shulman-cubical-port) | `v0.1.0` |
-| 3 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | `v0.1.0` |
+No repositories queued. Cleared slots remain in place until Heywood adds a successor.
 
 ## History
 
@@ -34,5 +30,8 @@
 | 3 | [HeywoodGeblomi/p-equals-bqp](https://github.com/HeywoodGeblomi/p-equals-bqp) | `v0.1` | `51b5215` | 2026-12-27 | — |
 | 4 | [HeywoodGeblomi/mplus-chain-lean](https://github.com/HeywoodGeblomi/mplus-chain-lean) | `v0.1` | `6cff886` | 2026-12-27 | — |
 | 3 | [HeywoodGeblomi/sorry-detect-cli](https://github.com/HeywoodGeblomi/sorry-detect-cli) | `v0.1.0` | `761fed9` | 2026-12-28 | HeywoodGeblomi/cw-lean |
+| 1 | [HeywoodGeblomi/qwe-lean](https://github.com/HeywoodGeblomi/qwe-lean) | `v0.3.1` | `0d7d57f` | 2026-12-29 | HeywoodGeblomi/swap-distance-lean |
+| 2 | [HeywoodGeblomi/claim-to-formal](https://github.com/HeywoodGeblomi/claim-to-formal) | `v0.2.1` | `fac5f56` | 2026-12-29 | HeywoodGeblomi/shulman-cubical-port |
+| 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | `v1.0.2` | `77d9e1c` | 2026-12-29 | HeywoodGeblomi/dcl-agent-memory-gate |
 
 README changes and upstream pull requests always require Heywood's explicit approval.
