@@ -5,10 +5,10 @@
 
 | Slot | Repository | Status | Target | Commit | Review |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [HeywoodGeblomi/qwe-lean](https://github.com/HeywoodGeblomi/qwe-lean) | cleared | `v0.3.1` | `0d7d57f` | `CHECKSUM_MISSING`, `UNRELEASED_COMMITS` |
-| 2 | [HeywoodGeblomi/claim-to-formal](https://github.com/HeywoodGeblomi/claim-to-formal) | cleared | `v0.2.1` | `fac5f56` | `CHECKSUM_MISSING`, `UNPINNED_ACTION` |
+| 1 | [HeywoodGeblomi/qwe-lean](https://github.com/HeywoodGeblomi/qwe-lean) | cleared | `v0.3.1` | `0d7d57f` | `AMBIGUOUS_VERSION`, `CI_NOT_GREEN` |
+| 2 | [HeywoodGeblomi/claim-to-formal](https://github.com/HeywoodGeblomi/claim-to-formal) | cleared | `v0.2.1` | `fac5f56` | `AMBIGUOUS_VERSION` |
 | 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | in_progress | `v0.1.0` | — | — |
-| 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | cleared | `v1.0.2` | `77d9e1c` | `CHECKSUM_MISSING` |
+| 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | cleared | `v1.0.2` | `77d9e1c` | `AMBIGUOUS_VERSION` |
 
 ### Notes
 
