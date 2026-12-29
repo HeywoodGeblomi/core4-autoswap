@@ -1,128 +1,115 @@
-# Core4 roster — recorded state for 2026-12-28.
-# All swaps are proposals until a tracking-repository PR is merged.
+# Core4 roster. Changes take effect only through a reviewed tracking-repository PR.
 schema_version = 1
 owner = "HeywoodGeblomi"
 visibility = "public"
 create_kickoff_issues = true
 
 [[slots]]
+attestation_assets = []
+cycle = 1
+entered_at = "2026-12-28T05:00:00Z"
 id = 1
-repo = "HeywoodGeblomi/qwe-lean"
-status = "cleared"
-cycle = 1
-entered_at = "2026-12-28T05:00:00Z"
-target_tag = "v0.3.0"
-released_commit = "434896929633a49611c86cebd1acee70bf0a39fc"
-visibility = "public"
-required_checks = ["lake build and axiom check", "A32Certs #print axioms gate", "SideBySideGeomBound #print axioms gate"]
-required_rulesets = [28899904]
-spec_files = ["QWE.lean", "lakefile.toml", "lean-toolchain"]
-required_checksums = []
-require_checksums = true
-require_attestation = false
-attestation_assets = []
-pending_actions = []
 notes = "Released v0.3.0 at 4348969 (PR #29); QECLean PR remains gated on Heywood's approval."
+pending_actions = []
+released_commit = "434896929633a49611c86cebd1acee70bf0a39fc"
+repo = "HeywoodGeblomi/qwe-lean"
+require_attestation = false
+require_checksums = true
+required_checks = ["lake build and axiom check", "A32Certs #print axioms gate", "SideBySideGeomBound #print axioms gate"]
+required_checksums = []
+required_rulesets = [28899904]
+review_codes = ["CHECKSUM_MISSING"]
+spec_files = ["QWE.lean", "lakefile.toml", "lean-toolchain"]
+status = "cleared"
+target_tag = "v0.3.0"
+visibility = "public"
 
 [[slots]]
+attestation_assets = []
+cycle = 1
+entered_at = "2026-12-28T05:00:00Z"
 id = 2
-repo = "HeywoodGeblomi/claim-to-formal"
-status = "cleared"
-cycle = 1
-entered_at = "2026-12-28T05:00:00Z"
-target_tag = "v0.2"
-released_commit = "0cc6e3a79f0c763591125bd56e3616fb9514aa58"
-visibility = "public"
-required_checks = ["test (3.10)", "test (3.12)"]
-required_rulesets = []
-spec_files = ["pyproject.toml", "lean-toolchain"]
-required_checksums = []
-require_checksums = true
-require_attestation = false
-attestation_assets = []
-pending_actions = []
 notes = "Released v0.2 at 0cc6e3a (PR #16)."
-
-[[slots]]
-id = 3
-repo = "HeywoodGeblomi/sorry-detect-cli"
-status = "cleared"
-cycle = 1
-entered_at = "2026-12-28T05:00:00Z"
-target_tag = "v0.1.0"
-released_commit = "761fed93a072a79422dcac58f8a6647ce76f2322"
-visibility = "public"
-required_checks = ["sorry-detect (#print axioms allowlist)", "sorry-detect self-test (6 blind cases)"]
-required_rulesets = []
-spec_files = ["sorry-detect.toml", "action.yml"]
-required_checksums = ["SHA256SUMS"]
-require_checksums = true
-require_attestation = false
-attestation_assets = []
 pending_actions = []
-notes = "Released v0.1.0 at 761fed9 (PR #3)."
-
-[[slots]]
-id = 4
-repo = "HeywoodGeblomi/qwe-eg-lean"
-status = "cleared"
-cycle = 1
-entered_at = "2026-12-28T05:00:00Z"
-target_tag = "v1.0.1"
-released_commit = "bbbeb3e3c2a274078c8b0eeabe56996acbab4162"
-visibility = "public"
-required_checks = ["lake build and axiom check"]
-required_rulesets = []
-spec_files = ["lakefile.toml", "lean-toolchain"]
+released_commit = "0cc6e3a79f0c763591125bd56e3616fb9514aa58"
+repo = "HeywoodGeblomi/claim-to-formal"
+require_attestation = false
+require_checksums = true
+required_checks = ["test (3.10)", "test (3.12)"]
 required_checksums = []
-require_checksums = true
-require_attestation = false
+required_rulesets = []
+review_codes = ["CHECKSUM_MISSING", "UNPINNED_ACTION"]
+spec_files = ["pyproject.toml", "lean-toolchain"]
+status = "cleared"
+target_tag = "v0.2"
+visibility = "public"
+
+[[slots]]
 attestation_assets = []
+cycle = 1
+entered_at = "2026-12-28T05:00:00Z"
+id = 3
+notes = "Released v0.1.0 at 761fed9 (PR #3)."
 pending_actions = []
+released_commit = "761fed93a072a79422dcac58f8a6647ce76f2322"
+repo = "HeywoodGeblomi/sorry-detect-cli"
+require_attestation = false
+require_checksums = true
+required_checks = ["sorry-detect (#print axioms allowlist)", "sorry-detect self-test (6 blind cases)"]
+required_checksums = ["SHA256SUMS"]
+required_rulesets = []
+review_codes = ["QUEUE_EMPTY"]
+spec_files = ["sorry-detect.toml", "action.yml"]
+status = "cleared"
+target_tag = "v0.1.0"
+visibility = "public"
+
+[[slots]]
+attestation_assets = []
+cycle = 1
+entered_at = "2026-12-28T05:00:00Z"
+id = 4
 notes = "Released v1.0.1 at bbbeb3e (PR #7)."
+pending_actions = []
+released_commit = "bbbeb3e3c2a274078c8b0eeabe56996acbab4162"
+repo = "HeywoodGeblomi/qwe-eg-lean"
+require_attestation = false
+require_checksums = true
+required_checks = ["lake build and axiom check"]
+required_checksums = []
+required_rulesets = []
+review_codes = ["CHECKSUM_MISSING"]
+spec_files = ["lakefile.toml", "lean-toolchain"]
+status = "cleared"
+target_tag = "v1.0.1"
+visibility = "public"
 
-# Ordered backlog: the first [[queue]] entry is promoted first.
-# Heywood has not named the next repositories. Add entries like:
-#
-# [[queue]]
-# repo = "HeywoodGeblomi/example"
-# target_tag = "v0.1.0"
-# visibility = "public"
-# required_checks = ["test"]
-# required_rulesets = []
-# spec_files = ["README.md"]
-# required_checksums = ["SHA256SUMS"]
-# require_checksums = true
-# require_attestation = false
-# attestation_assets = []
-# pending_actions = []
-# notes = "Kickoff goal."
+# Ordered backlog is empty. Add [[queue]] entries for Heywood's next picks.
 
-# Previous rotation, recorded as cleared for the Dec 28 turnover.
 [[history]]
-slot = 1
-repo = "HeywoodGeblomi/sorry-detect"
-tag = "v0.1.2"
-commit = "80a287772f996eef961200c33584f560fc0dbf55"
 cleared_on = "2026-12-28"
+commit = "80a287772f996eef961200c33584f560fc0dbf55"
+repo = "HeywoodGeblomi/sorry-detect"
+slot = 1
+tag = "v0.1.2"
 
 [[history]]
-slot = 2
-repo = "HeywoodGeblomi/two-key-agent-gate"
-tag = "v0.2"
+cleared_on = "2026-12-27"
 commit = "d6e82833a536c854c241540acfce4311d927f5c9"
-cleared_on = "2026-12-27"
+repo = "HeywoodGeblomi/two-key-agent-gate"
+slot = 2
+tag = "v0.2"
 
 [[history]]
-slot = 3
-repo = "HeywoodGeblomi/p-equals-bqp"
-tag = "v0.1"
+cleared_on = "2026-12-27"
 commit = "51b5215687646c9ad3ce3cb5fa65931b7e0b6534"
-cleared_on = "2026-12-27"
+repo = "HeywoodGeblomi/p-equals-bqp"
+slot = 3
+tag = "v0.1"
 
 [[history]]
-slot = 4
-repo = "HeywoodGeblomi/mplus-chain-lean"
-tag = "v0.1"
-commit = "6cff8861b5456d819a2514039e0b3b3b7a9adf1f"
 cleared_on = "2026-12-27"
+commit = "6cff8861b5456d819a2514039e0b3b3b7a9adf1f"
+repo = "HeywoodGeblomi/mplus-chain-lean"
+slot = 4
+tag = "v0.1"
