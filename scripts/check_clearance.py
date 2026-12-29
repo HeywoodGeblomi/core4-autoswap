@@ -721,6 +721,65 @@ def evaluate_slot(slot_snapshot: dict) -> ClearanceDecision:
     return d
 
 
+def _target_supersedes_cycle_releases(s: dict, slot: dict) -> bool:
+    """Accept earlier cycle releases only under a uniquely latest explicit target.
+
+    The cycle must be strictly increasing in both semantic version and publication
+    time. Missing or conflicting evidence leaves the original ambiguity in place.
+    """
+    try:
+        target = slot.get("target_tag")
+        target_version = version(target)
+        entered = parse_time(slot["entered_at"])
+        tag = s.get("tag")
+        release = s.get("release")
+        if not tag or tag.get("name") != target or not release or release.get("tag_name") != target:
+            return False
+
+        def published(r: dict) -> datetime:
+            if r.get("draft") is not False or r.get("prerelease") is not False:
+                raise ValueError("release is not final")
+            return parse_time(r.get("published_at"))
+
+        target_time = published(release)
+        if target_time < entered:
+            return False
+        cycle = [(target_version, target_time)]
+        names = set()
+        for other in s["other_versions"]:
+            name = other["name"]
+            if name == target:
+                continue
+            if name in names:
+                return False
+            names.add(name)
+            valid = bool(TAG_RE.fullmatch(name))
+            if valid and version(name) >= target_version:
+                return False
+            if not other.get("new_since_entry"):
+                continue
+            if not valid:
+                return False
+            records = other.get("releases")
+            if not isinstance(records, list) or len(records) != 1:
+                return False
+            earlier = records[0]
+            if earlier.get("tag_name") != name:
+                return False
+            earlier_time = published(earlier)
+            if earlier_time < entered:
+                return False
+            cycle.append((version(name), earlier_time))
+
+        cycle.sort(key=lambda item: item[0])
+        for previous, current in zip(cycle, cycle[1:]):
+            if not (previous[0] < current[0] and previous[1] < current[1]):
+                return False
+        return len(cycle) > 1
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
 def _evaluate(s: dict, slot: dict, d: ClearanceDecision, issue, wait):
     for err in s.get("errors", []):
         issue("EVIDENCE_UNAVAILABLE", str(err), always=True)
@@ -814,13 +873,14 @@ def _evaluate(s: dict, slot: dict, d: ClearanceDecision, issue, wait):
             if parse_time(release["published_at"]) < entered:
                 issue("RELEASE_BEFORE_ENTRY", f"{target} was published before this slot cycle")
 
+    superseded = _target_supersedes_cycle_releases(s, slot)
     for other in s["other_versions"]:
         name = other["name"]
         if name == target:
             continue
         if TAG_RE.fullmatch(name) and version(name) >= target_version:
             issue("VERSION_NOT_INCREASING", f"target {target} is not newer than existing {name}", always=True)
-        elif other.get("new_since_entry"):
+        elif other.get("new_since_entry") and not superseded:
             issue("AMBIGUOUS_VERSION", f"another version {name} appeared since slot entry")
 
     rulesets = {r["id"]: r for r in s["rulesets"]}
@@ -1202,7 +1262,11 @@ def collect_slot(api: GitHub, slot: dict) -> dict:
             for r in releases:
                 if r["tag_name"] == name and r.get("published_at") and parse_time(r["published_at"]) >= entered:
                     new = True
-            others.append({"name": name, "new_since_entry": new})
+            others.append({"name": name, "new_since_entry": new,
+                           "releases": [
+                               {k: r.get(k) for k in ("tag_name", "draft", "prerelease", "published_at")}
+                               for r in releases if r["tag_name"] == name
+                           ]})
         s["other_versions"] = others
 
         rules = api.pages(base + "/rulesets?includes_parents=true")
