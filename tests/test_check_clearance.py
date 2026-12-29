@@ -131,21 +131,22 @@ class ConfigTests(Base):
             [
                 ("HeywoodGeblomi/qwe-lean", "cleared"),
                 ("HeywoodGeblomi/claim-to-formal", "cleared"),
-                ("HeywoodGeblomi/sorry-detect-cli", "cleared"),
+                ("HeywoodGeblomi/cw-lean", "in_progress"),
                 ("HeywoodGeblomi/qwe-eg-lean", "cleared"),
             ],
         )
-        self.assertEqual(r["slots"][0]["target_tag"], "v0.3.0")
-        self.assertEqual(r["slots"][0]["released_commit"], "434896929633a49611c86cebd1acee70bf0a39fc")
+        self.assertEqual(r["slots"][0]["target_tag"], "v0.3.1")
+        self.assertEqual(r["slots"][0]["released_commit"], "0d7d57f3c744247a77e3a82a642b04c0cee15b15")
         self.assertIn("SideBySideGeomBound #print axioms gate", r["slots"][0]["required_checks"])
-        self.assertTrue(r["slots"][1]["released_commit"].startswith("0cc6e3a"))
-        self.assertTrue(r["slots"][2]["released_commit"].startswith("761fed9"))
-        self.assertEqual(r["slots"][3]["target_tag"], "v1.0.1")
-        self.assertEqual(r["slots"][3]["released_commit"], "bbbeb3e3c2a274078c8b0eeabe56996acbab4162")
+        self.assertEqual(r["slots"][1]["target_tag"], "v0.2.1")
+        self.assertEqual(r["slots"][1]["released_commit"], "fac5f56b66551da9143832e6db7589f091b59f8e")
+        self.assertEqual(r["slots"][2]["target_tag"], "v0.1.0")
+        self.assertNotIn("released_commit", r["slots"][2])
+        self.assertEqual(r["slots"][3]["target_tag"], "v1.0.2")
+        self.assertEqual(r["slots"][3]["released_commit"], "77d9e1c82eea02e5a715c3ce8d7d9c24f277d59f")
         self.assertEqual(
             [(q["repo"], q["target_tag"]) for q in r.get("queue", [])],
             [
-                ("HeywoodGeblomi/cw-lean", "v0.1.0"),
                 ("HeywoodGeblomi/swap-distance-lean", "v1.4"),
                 ("HeywoodGeblomi/shulman-cubical-port", "v0.1.0"),
                 ("HeywoodGeblomi/dcl-agent-memory-gate", "v0.1.0"),
@@ -153,7 +154,7 @@ class ConfigTests(Base):
         )
         self.assertEqual(
             [h["repo"].split("/")[1] for h in r["history"]],
-            ["sorry-detect", "two-key-agent-gate", "p-equals-bqp", "mplus-chain-lean"],
+            ["sorry-detect", "two-key-agent-gate", "p-equals-bqp", "mplus-chain-lean", "sorry-detect-cli"],
         )
 
     def test_round_trip_both_parsers(self):

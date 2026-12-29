@@ -9,9 +9,9 @@ attestation_assets = []
 cycle = 1
 entered_at = "2026-12-28T05:00:00Z"
 id = 1
-notes = "Released v0.3.0 at 4348969 (PR #29); QECLean PR remains gated on Heywood's approval."
+notes = "Released v0.3.1 at 0d7d57f (PR #31); QECLean PR remains gated on Heywood's approval."
 pending_actions = []
-released_commit = "434896929633a49611c86cebd1acee70bf0a39fc"
+released_commit = "0d7d57f3c744247a77e3a82a642b04c0cee15b15"
 repo = "HeywoodGeblomi/qwe-lean"
 require_attestation = false
 require_checksums = true
@@ -21,7 +21,7 @@ required_rulesets = [28899904]
 review_codes = ["CHECKSUM_MISSING", "UNRELEASED_COMMITS"]
 spec_files = ["QWE.lean", "lakefile.toml", "lean-toolchain"]
 status = "cleared"
-target_tag = "v0.3.0"
+target_tag = "v0.3.1"
 visibility = "public"
 
 [[slots]]
@@ -29,9 +29,9 @@ attestation_assets = []
 cycle = 1
 entered_at = "2026-12-28T05:00:00Z"
 id = 2
-notes = "Released v0.2 at 0cc6e3a (PR #16)."
+notes = "Released v0.2.1 at fac5f56 (PR #17)."
 pending_actions = []
-released_commit = "0cc6e3a79f0c763591125bd56e3616fb9514aa58"
+released_commit = "fac5f56b66551da9143832e6db7589f091b59f8e"
 repo = "HeywoodGeblomi/claim-to-formal"
 require_attestation = false
 require_checksums = true
@@ -41,7 +41,7 @@ required_rulesets = []
 review_codes = ["CHECKSUM_MISSING", "UNPINNED_ACTION"]
 spec_files = ["pyproject.toml", "lean-toolchain"]
 status = "cleared"
-target_tag = "v0.2"
+target_tag = "v0.2.1"
 visibility = "public"
 
 [[slots]]
@@ -67,9 +67,9 @@ attestation_assets = []
 cycle = 1
 entered_at = "2026-12-28T05:00:00Z"
 id = 4
-notes = "Released v1.0.1 at bbbeb3e (PR #7)."
+notes = "Released v1.0.2 at 77d9e1c (PR #8)."
 pending_actions = []
-released_commit = "bbbeb3e3c2a274078c8b0eeabe56996acbab4162"
+released_commit = "77d9e1c82eea02e5a715c3ce8d7d9c24f277d59f"
 repo = "HeywoodGeblomi/qwe-eg-lean"
 require_attestation = false
 require_checksums = true
@@ -79,7 +79,7 @@ required_rulesets = []
 review_codes = ["CHECKSUM_MISSING"]
 spec_files = ["lakefile.toml", "lean-toolchain"]
 status = "cleared"
-target_tag = "v1.0.1"
+target_tag = "v1.0.2"
 visibility = "public"
 
 [[queue]]

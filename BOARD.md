@@ -5,17 +5,17 @@
 
 | Slot | Repository | Status | Target | Commit | Review |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [HeywoodGeblomi/qwe-lean](https://github.com/HeywoodGeblomi/qwe-lean) | cleared | `v0.3.0` | `4348969` | `CHECKSUM_MISSING`, `UNRELEASED_COMMITS` |
-| 2 | [HeywoodGeblomi/claim-to-formal](https://github.com/HeywoodGeblomi/claim-to-formal) | cleared | `v0.2` | `0cc6e3a` | `CHECKSUM_MISSING`, `UNPINNED_ACTION` |
+| 1 | [HeywoodGeblomi/qwe-lean](https://github.com/HeywoodGeblomi/qwe-lean) | cleared | `v0.3.1` | `0d7d57f` | `CHECKSUM_MISSING`, `UNRELEASED_COMMITS` |
+| 2 | [HeywoodGeblomi/claim-to-formal](https://github.com/HeywoodGeblomi/claim-to-formal) | cleared | `v0.2.1` | `fac5f56` | `CHECKSUM_MISSING`, `UNPINNED_ACTION` |
 | 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | in_progress | `v0.1.0` | — | — |
-| 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | cleared | `v1.0.1` | `bbbeb3e` | `CHECKSUM_MISSING` |
+| 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | cleared | `v1.0.2` | `77d9e1c` | `CHECKSUM_MISSING` |
 
 ### Notes
 
-- Slot 1: Released v0.3.0 at 4348969 (PR #29); QECLean PR remains gated on Heywood's approval.
-- Slot 2: Released v0.2 at 0cc6e3a (PR #16).
+- Slot 1: Released v0.3.1 at 0d7d57f (PR #31); QECLean PR remains gated on Heywood's approval.
+- Slot 2: Released v0.2.1 at fac5f56 (PR #17).
 - Slot 3: Prepare cw-lean for release v0.1.0 under the Core4 clearance gates.
-- Slot 4: Released v1.0.1 at bbbeb3e (PR #7).
+- Slot 4: Released v1.0.2 at 77d9e1c (PR #8).
 
 ## Backlog
 
