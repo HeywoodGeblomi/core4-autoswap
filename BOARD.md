@@ -5,10 +5,10 @@
 
 | Slot | Repository | Status | Target | Commit | Review |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [HeywoodGeblomi/qwe-lean](https://github.com/HeywoodGeblomi/qwe-lean) | cleared | `v0.3.0` | `4348969` | — |
-| 2 | [HeywoodGeblomi/claim-to-formal](https://github.com/HeywoodGeblomi/claim-to-formal) | cleared | `v0.2` | `0cc6e3a` | — |
-| 3 | [HeywoodGeblomi/sorry-detect-cli](https://github.com/HeywoodGeblomi/sorry-detect-cli) | cleared | `v0.1.0` | `761fed9` | — |
-| 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | cleared | `v1.0.1` | `bbbeb3e` | — |
+| 1 | [HeywoodGeblomi/qwe-lean](https://github.com/HeywoodGeblomi/qwe-lean) | cleared | `v0.3.0` | `4348969` | `CHECKSUM_MISSING`, `UNRELEASED_COMMITS` |
+| 2 | [HeywoodGeblomi/claim-to-formal](https://github.com/HeywoodGeblomi/claim-to-formal) | cleared | `v0.2` | `0cc6e3a` | `CHECKSUM_MISSING`, `UNPINNED_ACTION` |
+| 3 | [HeywoodGeblomi/sorry-detect-cli](https://github.com/HeywoodGeblomi/sorry-detect-cli) | cleared | `v0.1.0` | `761fed9` | `QUEUE_EMPTY` |
+| 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | cleared | `v1.0.1` | `bbbeb3e` | `CHECKSUM_MISSING` |
 
 ### Notes
 
