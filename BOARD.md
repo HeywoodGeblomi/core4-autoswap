@@ -19,7 +19,12 @@
 
 ## Backlog
 
-No repositories queued. Cleared slots remain in place until Heywood adds a successor.
+| Order | Repository | Target |
+| --- | --- | --- |
+| 1 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | `v0.1.0` |
+| 2 | [HeywoodGeblomi/swap-distance-lean](https://github.com/HeywoodGeblomi/swap-distance-lean) | `v1.4` |
+| 3 | [HeywoodGeblomi/shulman-cubical-port](https://github.com/HeywoodGeblomi/shulman-cubical-port) | `v0.1.0` |
+| 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | `v0.1.0` |
 
 ## History
 

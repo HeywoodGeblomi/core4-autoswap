@@ -142,7 +142,15 @@ class ConfigTests(Base):
         self.assertTrue(r["slots"][2]["released_commit"].startswith("761fed9"))
         self.assertEqual(r["slots"][3]["target_tag"], "v1.0.1")
         self.assertEqual(r["slots"][3]["released_commit"], "bbbeb3e3c2a274078c8b0eeabe56996acbab4162")
-        self.assertEqual(r.get("queue", []), [])
+        self.assertEqual(
+            [(q["repo"], q["target_tag"]) for q in r.get("queue", [])],
+            [
+                ("HeywoodGeblomi/cw-lean", "v0.1.0"),
+                ("HeywoodGeblomi/swap-distance-lean", "v1.4"),
+                ("HeywoodGeblomi/shulman-cubical-port", "v0.1.0"),
+                ("HeywoodGeblomi/dcl-agent-memory-gate", "v0.1.0"),
+            ],
+        )
         self.assertEqual(
             [h["repo"].split("/")[1] for h in r["history"]],
             ["sorry-detect", "two-key-agent-gate", "p-equals-bqp", "mplus-chain-lean"],

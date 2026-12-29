@@ -82,21 +82,62 @@ pending_actions = []
 notes = "Released v1.0.1 at bbbeb3e (PR #7)."
 
 # Ordered backlog: the first [[queue]] entry is promoted first.
-# Heywood has not named the next repositories. Add entries like:
-#
-# [[queue]]
-# repo = "HeywoodGeblomi/example"
-# target_tag = "v0.1.0"
-# visibility = "public"
-# required_checks = ["test"]
-# required_rulesets = []
-# spec_files = ["README.md"]
-# required_checksums = ["SHA256SUMS"]
-# require_checksums = true
-# require_attestation = false
-# attestation_assets = []
-# pending_actions = []
-# notes = "Kickoff goal."
+
+[[queue]]
+repo = "HeywoodGeblomi/cw-lean"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["lake build + kernel axiom check"]
+required_rulesets = []
+spec_files = ["CWLean/Spec.lean", "lakefile.toml", "lean-toolchain"]
+required_checksums = ["SHA256SUMS"]
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare cw-lean for release v0.1.0 under the Core4 clearance gates."
+
+[[queue]]
+repo = "HeywoodGeblomi/swap-distance-lean"
+target_tag = "v1.4"
+visibility = "public"
+required_checks = ["lake build and proof check", "integrity / integrity"]
+required_rulesets = []
+spec_files = ["SwapDistance.lean", "lakefile.toml", "lean-toolchain"]
+required_checksums = []
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare swap-distance-lean for release v1.4 under the Core4 clearance gates."
+
+[[queue]]
+repo = "HeywoodGeblomi/shulman-cubical-port"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["agda"]
+required_rulesets = []
+spec_files = ["shulman-cubical-port.agda-lib", "src/SortSpec/All.agda", "build_all.sh"]
+required_checksums = ["SHA256SUMS"]
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare shulman-cubical-port for release v0.1.0 under the Core4 clearance gates."
+
+[[queue]]
+repo = "HeywoodGeblomi/dcl-agent-memory-gate"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["unit"]
+required_rulesets = []
+spec_files = ["dcl.py", "llm_gate.py", "requirements.txt"]
+required_checksums = []
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare dcl-agent-memory-gate for release v0.1.0 under the Core4 clearance gates."
 
 # Previous rotation, recorded as cleared for the Dec 28 turnover.
 [[history]]
