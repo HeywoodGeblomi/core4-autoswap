@@ -1,10 +1,12 @@
 import copy
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,38 +126,85 @@ class Base(unittest.TestCase):
 
 
 class ConfigTests(Base):
-    def test_repository_roster_is_valid_and_matches_dec_28(self):
+    def assertRosterInvariants(self, r):
+        self.assertEqual(cc.validate_roster(r), r)
+        self.assertEqual(r["schema_version"], 1)
+        self.assertIn(r["visibility"], ("public", "private"))
+
+        def nonempty(value):
+            self.assertIsInstance(value, str)
+            self.assertTrue(value.strip())
+
+        def valid_repo(value):
+            self.assertIsInstance(value, str)
+            self.assertIsNotNone(cc.REPO_RE.fullmatch(value), value)
+            self.assertNotIn(value.split("/")[1], (".", ".."))
+
+        slots = r["slots"]
+        self.assertIsInstance(slots, list)
+        self.assertEqual(len(slots), 4)
+        for s in slots:
+            self.assertIs(type(s["id"]), int)
+        self.assertEqual(sorted(s["id"] for s in slots), [1, 2, 3, 4])
+
+        seen = set()
+
+        def unique_repo(value):
+            valid_repo(value)
+            key = value.lower()
+            self.assertNotIn(key, seen, f"duplicate repository: {value}")
+            seen.add(key)
+
+        for s in slots:
+            with self.subTest(slot=s["id"]):
+                unique_repo(s["repo"])
+                nonempty(s["target_tag"])
+                self.assertIn(s["status"], ("in_progress", "cleared"))
+                self.assertIs(type(s["cycle"]), int)
+                self.assertGreaterEqual(s["cycle"], 1)
+                self.assertIsInstance(s["entered_at"], str)
+                self.assertIsNotNone(re.fullmatch(
+                    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})",
+                    s["entered_at"],
+                ), s["entered_at"])
+                entered = datetime.fromisoformat(s["entered_at"].replace("Z", "+00:00"))
+                self.assertIsNotNone(entered.utcoffset())
+                self.assertIsInstance(s["required_checks"], list)
+                self.assertTrue(s["required_checks"])
+                for check in s["required_checks"]:
+                    nonempty(check)
+                self.assertIn(s["visibility"], ("public", "private"))
+
+        queue = r.get("queue", [])
+        self.assertIsInstance(queue, list)
+        for n, q in enumerate(queue):
+            with self.subTest(queue=n):
+                unique_repo(q["repo"])
+                nonempty(q["target_tag"])
+
+        history = r.get("history", [])
+        self.assertIsInstance(history, list)
+        for n, h in enumerate(history):
+            with self.subTest(history=n):
+                self.assertIs(type(h["slot"]), int)
+                self.assertIn(h["slot"], (1, 2, 3, 4))
+                valid_repo(h["repo"])
+                nonempty(h["tag"])
+                nonempty(h["commit"])
+
+    def test_repository_roster_is_valid_and_matches_board(self):
         r = cc.load_roster(ROOT / "roster.toml")
-        self.assertEqual(
-            [(s["repo"], s["status"]) for s in r["slots"]],
-            [
-                ("HeywoodGeblomi/qwe-lean", "cleared"),
-                ("HeywoodGeblomi/claim-to-formal", "cleared"),
-                ("HeywoodGeblomi/cw-lean", "in_progress"),
-                ("HeywoodGeblomi/qwe-eg-lean", "cleared"),
-            ],
-        )
-        self.assertEqual(r["slots"][0]["target_tag"], "v0.3.1")
-        self.assertEqual(r["slots"][0]["released_commit"], "0d7d57f3c744247a77e3a82a642b04c0cee15b15")
-        self.assertIn("SideBySideGeomBound #print axioms gate", r["slots"][0]["required_checks"])
-        self.assertEqual(r["slots"][1]["target_tag"], "v0.2.1")
-        self.assertEqual(r["slots"][1]["released_commit"], "fac5f56b66551da9143832e6db7589f091b59f8e")
-        self.assertEqual(r["slots"][2]["target_tag"], "v0.1.0")
-        self.assertNotIn("released_commit", r["slots"][2])
-        self.assertEqual(r["slots"][3]["target_tag"], "v1.0.2")
-        self.assertEqual(r["slots"][3]["released_commit"], "77d9e1c82eea02e5a715c3ce8d7d9c24f277d59f")
-        self.assertEqual(
-            [(q["repo"], q["target_tag"]) for q in r.get("queue", [])],
-            [
-                ("HeywoodGeblomi/swap-distance-lean", "v1.4"),
-                ("HeywoodGeblomi/shulman-cubical-port", "v0.1.0"),
-                ("HeywoodGeblomi/dcl-agent-memory-gate", "v0.1.0"),
-            ],
-        )
-        self.assertEqual(
-            [h["repo"].split("/")[1] for h in r["history"]],
-            ["sorry-detect", "two-key-agent-gate", "p-equals-bqp", "mplus-chain-lean", "sorry-detect-cli"],
-        )
+        self.assertRosterInvariants(r)
+        self.assertEqual((ROOT / "BOARD.md").read_text(encoding="utf-8"), cc.render_board(r))
+
+    def test_roster_invariants_hold_across_rotations(self):
+        before = roster_fixture(queued=2)
+        self.assertRosterInvariants(before)
+        next_roster, _, _ = cc.apply_autoswap(before, [self.decide()])
+        self.assertNotEqual(next_roster["slots"], before["slots"])
+        self.assertTrue(next_roster["history"])
+        self.assertRosterInvariants(next_roster)
+        self.assertRosterInvariants(roster_fixture(queued=0))
 
     def test_round_trip_both_parsers(self):
         self.r["slots"][0]["notes"] = 'Quotes "quoted", slash \\, newline\n and unicode — ok'
