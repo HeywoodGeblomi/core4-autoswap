@@ -6,9 +6,9 @@
 | Slot | Repository | Status | Target | Commit | Review |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [HeywoodGeblomi/swap-distance-lean](https://github.com/HeywoodGeblomi/swap-distance-lean) | in_progress | `v1.4` | — | — |
-| 2 | [HeywoodGeblomi/shulman-cubical-port](https://github.com/HeywoodGeblomi/shulman-cubical-port) | in_progress | `v0.1.0` | — | — |
-| 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | in_progress | `v0.1.0` | — | — |
-| 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | in_progress | `v0.1.0` | — | — |
+| 2 | [HeywoodGeblomi/shulman-cubical-port](https://github.com/HeywoodGeblomi/shulman-cubical-port) | cleared | `v0.1.0` | `4569e1d` | `QUEUE_EMPTY` |
+| 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | cleared | `v0.1.0` | `7550528` | `QUEUE_EMPTY` |
+| 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | cleared | `v0.1.0` | `4250dec` | `QUEUE_EMPTY` |
 
 ### Notes
 
