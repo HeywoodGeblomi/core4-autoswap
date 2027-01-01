@@ -9,7 +9,7 @@ attestation_assets = []
 cycle = 1
 entered_at = "2026-12-29T19:00:22Z"
 id = 1
-notes = "Prepare swap-distance-lean for release v1.4 under the Core4 clearance gates."
+notes = "Released v1.4 at b03b7f8 (PR #17)."
 pending_actions = []
 repo = "HeywoodGeblomi/swap-distance-lean"
 require_attestation = false
@@ -18,16 +18,17 @@ required_checks = ["lake build and proof check", "integrity / integrity"]
 required_checksums = []
 required_rulesets = []
 spec_files = ["SwapDistance.lean", "lakefile.toml", "lean-toolchain"]
-status = "in_progress"
+status = "cleared"
 target_tag = "v1.4"
 visibility = "public"
+released_commit = "b03b7f8ae3722a8617f4a2682dd3bace3fdd8977"
 
 [[slots]]
 attestation_assets = []
 cycle = 1
 entered_at = "2026-12-29T18:04:45Z"
 id = 2
-notes = "Prepare shulman-cubical-port for release v0.1.0 under the Core4 clearance gates."
+notes = "Released v0.1.0 at 4569e1d (PR #1)."
 pending_actions = []
 repo = "HeywoodGeblomi/shulman-cubical-port"
 require_attestation = false
@@ -36,16 +37,17 @@ required_checks = ["agda"]
 required_checksums = ["SHA256SUMS"]
 required_rulesets = []
 spec_files = ["shulman-cubical-port.agda-lib", "src/SortSpec/All.agda", "build_all.sh"]
-status = "in_progress"
+status = "cleared"
 target_tag = "v0.1.0"
 visibility = "public"
+released_commit = "4569e1d9bf1145602605b8c29b6de7a682cac216"
 
 [[slots]]
 attestation_assets = []
 cycle = 1
 entered_at = "2026-12-28T15:50:08Z"
 id = 3
-notes = "Prepare cw-lean for release v0.1.0 under the Core4 clearance gates."
+notes = "Released v0.1.0 at 7550528 (PR #5)."
 pending_actions = []
 repo = "HeywoodGeblomi/cw-lean"
 require_attestation = false
@@ -54,16 +56,17 @@ required_checks = ["lake build + kernel axiom check"]
 required_checksums = ["SHA256SUMS"]
 required_rulesets = []
 spec_files = ["CWLean/Spec.lean", "lakefile.toml", "lean-toolchain"]
-status = "in_progress"
+status = "cleared"
 target_tag = "v0.1.0"
 visibility = "public"
+released_commit = "7550528d7d92547e261fcc20ca23571d087a8230"
 
 [[slots]]
 attestation_assets = []
 cycle = 1
 entered_at = "2026-12-29T18:07:43Z"
 id = 4
-notes = "Prepare dcl-agent-memory-gate for release v0.1.0 under the Core4 clearance gates."
+notes = "Released v0.1.0 at 4250dec (PR #5)."
 pending_actions = []
 repo = "HeywoodGeblomi/dcl-agent-memory-gate"
 require_attestation = false
@@ -72,11 +75,66 @@ required_checks = ["unit"]
 required_checksums = []
 required_rulesets = []
 spec_files = ["dcl.py", "llm_gate.py", "requirements.txt"]
-status = "in_progress"
+status = "cleared"
 target_tag = "v0.1.0"
 visibility = "public"
+released_commit = "4250decf631521f9bf185dcc2a7021c60f0ac4c0"
 
-# Ordered backlog is empty. Add [[queue]] entries for Heywood's next picks.
+[[queue]]
+repo = "HeywoodGeblomi/cubical-nbe-lean"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["lake build"]
+required_rulesets = []
+spec_files = ["Kernel2.lean", "lakefile.lean", "lean-toolchain"]
+required_checksums = []
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates."
+
+[[queue]]
+repo = "HeywoodGeblomi/proof-distance-lean"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["lake build"]
+required_rulesets = []
+spec_files = ["Extract.lean", "lakefile.toml", "lean-toolchain"]
+required_checksums = []
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare proof-distance-lean for release v0.1.0 under the Core4 clearance gates."
+
+[[queue]]
+repo = "HeywoodGeblomi/nym0-search-gate"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["verify package"]
+required_rulesets = []
+spec_files = ["v1_6/PREREG.md", "v1_6/verify_package.sh", "v1_6/RESULTS.md"]
+required_checksums = ["v1_6/SHA256SUMS"]
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare nym0-search-gate for release v0.1.0 under the Core4 clearance gates."
+
+[[queue]]
+repo = "HeywoodGeblomi/z2-gauge-mi-probe"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["Python verification", "Docker build and verification"]
+required_rulesets = []
+spec_files = ["probe.py", "verify.py", "requirements.txt"]
+required_checksums = ["SHA256SUMS"]
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare z2-gauge-mi-probe for release v0.1.0 under the Core4 clearance gates."
 
 [[history]]
 cleared_on = "2026-12-28"

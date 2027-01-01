@@ -5,21 +5,26 @@
 
 | Slot | Repository | Status | Target | Commit | Review |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [HeywoodGeblomi/swap-distance-lean](https://github.com/HeywoodGeblomi/swap-distance-lean) | in_progress | `v1.4` | — | — |
-| 2 | [HeywoodGeblomi/shulman-cubical-port](https://github.com/HeywoodGeblomi/shulman-cubical-port) | in_progress | `v0.1.0` | — | — |
-| 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | in_progress | `v0.1.0` | — | — |
-| 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | in_progress | `v0.1.0` | — | — |
+| 1 | [HeywoodGeblomi/swap-distance-lean](https://github.com/HeywoodGeblomi/swap-distance-lean) | cleared | `v1.4` | `b03b7f8` | — |
+| 2 | [HeywoodGeblomi/shulman-cubical-port](https://github.com/HeywoodGeblomi/shulman-cubical-port) | cleared | `v0.1.0` | `4569e1d` | — |
+| 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | cleared | `v0.1.0` | `7550528` | — |
+| 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | cleared | `v0.1.0` | `4250dec` | — |
 
 ### Notes
 
-- Slot 1: Prepare swap-distance-lean for release v1.4 under the Core4 clearance gates.
-- Slot 2: Prepare shulman-cubical-port for release v0.1.0 under the Core4 clearance gates.
-- Slot 3: Prepare cw-lean for release v0.1.0 under the Core4 clearance gates.
-- Slot 4: Prepare dcl-agent-memory-gate for release v0.1.0 under the Core4 clearance gates.
+- Slot 1: Released v1.4 at b03b7f8 (PR #17).
+- Slot 2: Released v0.1.0 at 4569e1d (PR #1).
+- Slot 3: Released v0.1.0 at 7550528 (PR #5).
+- Slot 4: Released v0.1.0 at 4250dec (PR #5).
 
 ## Backlog
 
-No repositories queued. Cleared slots remain in place until Heywood adds a successor.
+| Order | Repository | Target |
+| --- | --- | --- |
+| 1 | [HeywoodGeblomi/cubical-nbe-lean](https://github.com/HeywoodGeblomi/cubical-nbe-lean) | `v0.1.0` |
+| 2 | [HeywoodGeblomi/proof-distance-lean](https://github.com/HeywoodGeblomi/proof-distance-lean) | `v0.1.0` |
+| 3 | [HeywoodGeblomi/nym0-search-gate](https://github.com/HeywoodGeblomi/nym0-search-gate) | `v0.1.0` |
+| 4 | [HeywoodGeblomi/z2-gauge-mi-probe](https://github.com/HeywoodGeblomi/z2-gauge-mi-probe) | `v0.1.0` |
 
 ## History
 
