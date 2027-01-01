@@ -7,40 +7,38 @@ create_kickoff_issues = true
 [[slots]]
 attestation_assets = []
 cycle = 1
-entered_at = "2026-12-29T19:00:22Z"
+entered_at = "2026-12-31T15:09:06Z"
 id = 1
-notes = "Released v1.4 at b03b7f8 (PR #17)."
+notes = "Prepare proof-distance-lean for release v0.1.0 under the Core4 clearance gates."
 pending_actions = []
-repo = "HeywoodGeblomi/swap-distance-lean"
+repo = "HeywoodGeblomi/proof-distance-lean"
 require_attestation = false
 require_checksums = true
-required_checks = ["lake build and proof check", "integrity / integrity"]
+required_checks = ["lake build"]
 required_checksums = []
 required_rulesets = []
-spec_files = ["SwapDistance.lean", "lakefile.toml", "lean-toolchain"]
-status = "cleared"
-target_tag = "v1.4"
+spec_files = ["Extract.lean", "lakefile.toml", "lean-toolchain"]
+status = "in_progress"
+target_tag = "v0.1.0"
 visibility = "public"
-released_commit = "b03b7f8ae3722a8617f4a2682dd3bace3fdd8977"
 
 [[slots]]
 attestation_assets = []
 cycle = 1
-entered_at = "2026-12-29T18:04:45Z"
+entered_at = "2026-12-31T14:03:42Z"
 id = 2
-notes = "Released v0.1.0 at 4569e1d (PR #1)."
+notes = "Prepare z2-gauge-mi-probe for release v0.1.0 under the Core4 clearance gates."
 pending_actions = []
-repo = "HeywoodGeblomi/shulman-cubical-port"
+repo = "HeywoodGeblomi/z2-gauge-mi-probe"
 require_attestation = false
 require_checksums = true
-required_checks = ["agda"]
+required_checks = ["Python verification", "Docker build and verification"]
 required_checksums = ["SHA256SUMS"]
 required_rulesets = []
-spec_files = ["shulman-cubical-port.agda-lib", "src/SortSpec/All.agda", "build_all.sh"]
-status = "cleared"
+spec_files = ["probe.py", "verify.py", "requirements.txt"]
+status = "in_progress"
 target_tag = "v0.1.0"
 visibility = "public"
-released_commit = "4569e1d9bf1145602605b8c29b6de7a682cac216"
 
 [[slots]]
 attestation_assets = []
@@ -49,17 +47,18 @@ entered_at = "2026-12-28T15:50:08Z"
 id = 3
 notes = "Released v0.1.0 at 7550528 (PR #5)."
 pending_actions = []
+released_commit = "7550528d7d92547e261fcc20ca23571d087a8230"
 repo = "HeywoodGeblomi/cw-lean"
 require_attestation = false
 require_checksums = true
 required_checks = ["lake build + kernel axiom check"]
 required_checksums = ["SHA256SUMS"]
 required_rulesets = []
+review_codes = ["INCOMING_UNAVAILABLE"]
 spec_files = ["CWLean/Spec.lean", "lakefile.toml", "lean-toolchain"]
 status = "cleared"
 target_tag = "v0.1.0"
 visibility = "public"
-released_commit = "7550528d7d92547e261fcc20ca23571d087a8230"
 
 [[slots]]
 attestation_assets = []
@@ -68,73 +67,46 @@ entered_at = "2026-12-29T18:07:43Z"
 id = 4
 notes = "Released v0.1.0 at 4250dec (PR #5)."
 pending_actions = []
+released_commit = "4250decf631521f9bf185dcc2a7021c60f0ac4c0"
 repo = "HeywoodGeblomi/dcl-agent-memory-gate"
 require_attestation = false
 require_checksums = true
 required_checks = ["unit"]
 required_checksums = []
 required_rulesets = []
+review_codes = ["INCOMING_UNAVAILABLE"]
 spec_files = ["dcl.py", "llm_gate.py", "requirements.txt"]
 status = "cleared"
 target_tag = "v0.1.0"
 visibility = "public"
-released_commit = "4250decf631521f9bf185dcc2a7021c60f0ac4c0"
 
 [[queue]]
-repo = "HeywoodGeblomi/proof-distance-lean"
-target_tag = "v0.1.0"
-visibility = "public"
-required_checks = ["lake build"]
-required_rulesets = []
-spec_files = ["Extract.lean", "lakefile.toml", "lean-toolchain"]
-required_checksums = []
-require_checksums = true
-require_attestation = false
 attestation_assets = []
+notes = "Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates."
 pending_actions = []
-notes = "Prepare proof-distance-lean for release v0.1.0 under the Core4 clearance gates."
-
-[[queue]]
-repo = "HeywoodGeblomi/z2-gauge-mi-probe"
-target_tag = "v0.1.0"
-visibility = "public"
-required_checks = ["Python verification", "Docker build and verification"]
-required_rulesets = []
-spec_files = ["probe.py", "verify.py", "requirements.txt"]
-required_checksums = ["SHA256SUMS"]
-require_checksums = true
-require_attestation = false
-attestation_assets = []
-pending_actions = []
-notes = "Prepare z2-gauge-mi-probe for release v0.1.0 under the Core4 clearance gates."
-
-[[queue]]
 repo = "HeywoodGeblomi/cubical-nbe-lean"
-target_tag = "v0.1.0"
-visibility = "public"
+require_attestation = false
+require_checksums = true
 required_checks = ["lake build"]
+required_checksums = []
 required_rulesets = []
 spec_files = ["Kernel2.lean", "lakefile.lean", "lean-toolchain"]
-required_checksums = []
-require_checksums = true
-require_attestation = false
-attestation_assets = []
-pending_actions = []
-notes = "Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates."
-
-[[queue]]
-repo = "HeywoodGeblomi/nym0-search-gate"
 target_tag = "v0.1.0"
 visibility = "public"
+
+[[queue]]
+attestation_assets = []
+notes = "Prepare nym0-search-gate for release v0.1.0 under the Core4 clearance gates."
+pending_actions = []
+repo = "HeywoodGeblomi/nym0-search-gate"
+require_attestation = false
+require_checksums = true
 required_checks = ["verify package"]
+required_checksums = ["v1_6/SHA256SUMS"]
 required_rulesets = []
 spec_files = ["v1_6/PREREG.md", "v1_6/verify_package.sh", "v1_6/RESULTS.md"]
-required_checksums = ["v1_6/SHA256SUMS"]
-require_checksums = true
-require_attestation = false
-attestation_assets = []
-pending_actions = []
-notes = "Prepare nym0-search-gate for release v0.1.0 under the Core4 clearance gates."
+target_tag = "v0.1.0"
+visibility = "public"
 
 [[history]]
 cleared_on = "2026-12-28"
@@ -199,3 +171,21 @@ promoted_to = "HeywoodGeblomi/dcl-agent-memory-gate"
 repo = "HeywoodGeblomi/qwe-eg-lean"
 slot = 4
 tag = "v1.0.2"
+
+[[history]]
+cleared_on = "2026-12-31"
+commit = "b03b7f8ae3722a8617f4a2682dd3bace3fdd8977"
+event_id = "dc43d9fa3540eec1b6989fd4"
+promoted_to = "HeywoodGeblomi/proof-distance-lean"
+repo = "HeywoodGeblomi/swap-distance-lean"
+slot = 1
+tag = "v1.4"
+
+[[history]]
+cleared_on = "2026-12-31"
+commit = "4569e1d9bf1145602605b8c29b6de7a682cac216"
+event_id = "b9274a6787e47fba80f4a717"
+promoted_to = "HeywoodGeblomi/z2-gauge-mi-probe"
+repo = "HeywoodGeblomi/shulman-cubical-port"
+slot = 2
+tag = "v0.1.0"
