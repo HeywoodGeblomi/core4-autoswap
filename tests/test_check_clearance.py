@@ -519,14 +519,14 @@ class ExcludedManifestTests(Base):
 
     def test_excluded_missing_path_is_skipped(self):
         self.add_missing(0, "big/model.bin")
-        self.s["excluded_paths"] = sorted(cc.parse_excluded(self.excluded_md("big/model.bin")))
+        self.s["excluded_paths"] = cc.parse_excluded(self.excluded_md("big/model.bin"))
         d = self.decide()
         self.assertEqual(d.decision, cc.CLEAR, d.details)
 
     def test_non_excluded_missing_path_still_fails(self):
         self.add_missing(0, "big/model.bin")
         self.add_missing(0, "other/missing.txt")
-        self.s["excluded_paths"] = sorted(cc.parse_excluded(self.excluded_md("big/model.bin")))
+        self.s["excluded_paths"] = cc.parse_excluded(self.excluded_md("big/model.bin"))
         d = self.assertReview("ARTIFACT_MISSING")
         missing = [x for x in d.details if x.startswith("ARTIFACT_MISSING")]
         self.assertEqual(len(missing), 1, missing)
@@ -536,7 +536,7 @@ class ExcludedManifestTests(Base):
         self.add_missing(0, "big/model.bin")
         self.assertNotIn("excluded_paths", self.s)
         self.assertReview("ARTIFACT_MISSING")
-        self.s["excluded_paths"] = sorted(cc.parse_excluded(b""))
+        self.s["excluded_paths"] = cc.parse_excluded(b"")
         self.assertReview("ARTIFACT_MISSING")
 
     def test_excluded_path_that_is_present_is_still_verified(self):
@@ -549,7 +549,82 @@ class ExcludedManifestTests(Base):
             "v1_6/bin/tool", "./v1_6/out/a.log", "baseline_*", "out_dev/", "../escape",
             extra="Restore with " + self.BT + "scripts/fetch.sh" + self.BT + " or from " + self.BT + "figures/" + self.BT + ".\n",
         )
-        self.assertEqual(cc.parse_excluded(data), {"v1_6/bin/tool", "v1_6/out/a.log"})
+        self.assertEqual(cc.parse_excluded(data), {
+            "exact": ["v1_6/bin/tool", "v1_6/out/a.log"],
+            "folders": ["out_dev"],
+            "globs": ["baseline_*"],
+        })
+
+    def rules(self, *paths, extra=""):
+        self.s["excluded_paths"] = cc.parse_excluded(self.excluded_md(*paths, extra=extra))
+
+    def test_folder_entry_matches_files_under_it(self):
+        self.add_missing(0, "out_dev/run1.log")
+        self.add_missing(0, "front/target/app")
+        self.rules("out_dev/", "front/target/")
+        d = self.decide()
+        self.assertEqual(d.decision, cc.CLEAR, d.details)
+
+    def test_glob_entry_matches(self):
+        self.add_missing(0, "baseline_v1_4/bin/tool")
+        self.add_missing(0, "v1_6/logs/a.log")
+        self.rules("baseline_*/**", "v1_6/**/*.log")
+        d = self.decide()
+        self.assertEqual(d.decision, cc.CLEAR, d.details)
+
+    def test_glob_star_does_not_cross_slash_unless_doubled(self):
+        self.add_missing(0, "baseline_v1_4/bin/tool")
+        self.rules("baseline_*")
+        d = self.assertReview("ARTIFACT_MISSING")
+        self.assertEqual(len(self.missing_details()), 1, d.details)
+
+    def test_near_miss_does_not_match(self):
+        self.add_missing(0, "out_dev2/run1.log")
+        self.add_missing(0, "sub/out_dev/run1.log")
+        self.add_missing(0, "baseline_v1_4")
+        self.rules("out_dev/", "baseline_*/**")
+        d = self.assertReview("ARTIFACT_MISSING")
+        self.assertEqual(len(self.missing_details()), 3, d.details)
+
+    def test_prose_entries_do_not_match(self):
+        bt = self.BT
+        prose = ("Older baseline copies (" + bt + "baseline_*" + bt + "), dev scratch runs (" + bt + "out_dev/" + bt + "), "
+                 "and " + bt + "front/target/" + bt + ".\n- " + bt + "big/model.bin" + bt + "\n")
+        self.add_missing(0, "baseline_v1_4/bin/tool")
+        self.add_missing(0, "out_dev/run1.log")
+        self.add_missing(0, "front/target/app")
+        self.add_missing(0, "big/model.bin")
+        self.rules(extra=prose)
+        d = self.assertReview("ARTIFACT_MISSING")
+        self.assertEqual(len(self.missing_details()), 4, d.details)
+
+    def test_entries_are_anchored_to_excluded_file_location(self):
+        parsed = cc.parse_excluded(self.excluded_md("baseline_*/", "target/"), "v1_6")
+        self.assertEqual(parsed["folders"], ["v1_6/baseline_*", "v1_6/target"])
+        self.assertTrue(cc.is_excluded("v1_6/target/app", parsed))
+        self.assertFalse(cc.is_excluded("history/v1_3/target/app", parsed))
+
+    def test_trailing_note_accepted_when_path_is_real_file(self):
+        data = b"figure\n"
+        self.s["files"]["figures/a.png"] = {"size": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                                           "regular": True, "lfs": False}
+        self.s["manifests"][0]["entries"].append(
+            {"path": "figures/a.png  (copy of src/a.png)", "sha256": hashlib.sha256(data).hexdigest()})
+        d = self.decide()
+        self.assertEqual(d.decision, cc.CLEAR, d.details)
+
+    def test_trailing_note_mismatch_still_fails(self):
+        data = b"figure\n"
+        self.s["files"]["figures/a.png"] = {"size": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                                           "regular": True, "lfs": False}
+        self.s["manifests"][0]["entries"].append(
+            {"path": "figures/a.png  (copy of src/a.png)", "sha256": "2" * 64})
+        self.assertReview("CHECKSUM_MISMATCH")
+
+    def test_trailing_note_not_accepted_when_path_unknown(self):
+        self.s["manifests"][0]["entries"].append(
+            {"path": "figures/missing.png  (copy of src/a.png)", "sha256": "2" * 64})
+        self.assertReview("ARTIFACT_MISSING")
 
 class SwapTests(Base):
     def test_clean_swap_promotes_fifo_and_preserves_inputs(self):
