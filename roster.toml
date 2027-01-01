@@ -81,20 +81,6 @@ visibility = "public"
 released_commit = "4250decf631521f9bf185dcc2a7021c60f0ac4c0"
 
 [[queue]]
-repo = "HeywoodGeblomi/cubical-nbe-lean"
-target_tag = "v0.1.0"
-visibility = "public"
-required_checks = ["lake build"]
-required_rulesets = []
-spec_files = ["Kernel2.lean", "lakefile.lean", "lean-toolchain"]
-required_checksums = []
-require_checksums = true
-require_attestation = false
-attestation_assets = []
-pending_actions = []
-notes = "Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates."
-
-[[queue]]
 repo = "HeywoodGeblomi/proof-distance-lean"
 target_tag = "v0.1.0"
 visibility = "public"
@@ -109,20 +95,6 @@ pending_actions = []
 notes = "Prepare proof-distance-lean for release v0.1.0 under the Core4 clearance gates."
 
 [[queue]]
-repo = "HeywoodGeblomi/nym0-search-gate"
-target_tag = "v0.1.0"
-visibility = "public"
-required_checks = ["verify package"]
-required_rulesets = []
-spec_files = ["v1_6/PREREG.md", "v1_6/verify_package.sh", "v1_6/RESULTS.md"]
-required_checksums = ["v1_6/SHA256SUMS"]
-require_checksums = true
-require_attestation = false
-attestation_assets = []
-pending_actions = []
-notes = "Prepare nym0-search-gate for release v0.1.0 under the Core4 clearance gates."
-
-[[queue]]
 repo = "HeywoodGeblomi/z2-gauge-mi-probe"
 target_tag = "v0.1.0"
 visibility = "public"
@@ -135,6 +107,34 @@ require_attestation = false
 attestation_assets = []
 pending_actions = []
 notes = "Prepare z2-gauge-mi-probe for release v0.1.0 under the Core4 clearance gates."
+
+[[queue]]
+repo = "HeywoodGeblomi/cubical-nbe-lean"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["lake build"]
+required_rulesets = []
+spec_files = ["Kernel2.lean", "lakefile.lean", "lean-toolchain"]
+required_checksums = []
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates."
+
+[[queue]]
+repo = "HeywoodGeblomi/nym0-search-gate"
+target_tag = "v0.1.0"
+visibility = "public"
+required_checks = ["verify package"]
+required_rulesets = []
+spec_files = ["v1_6/PREREG.md", "v1_6/verify_package.sh", "v1_6/RESULTS.md"]
+required_checksums = ["v1_6/SHA256SUMS"]
+require_checksums = true
+require_attestation = false
+attestation_assets = []
+pending_actions = []
+notes = "Prepare nym0-search-gate for release v0.1.0 under the Core4 clearance gates."
 
 [[history]]
 cleared_on = "2026-12-28"

@@ -21,10 +21,10 @@
 
 | Order | Repository | Target |
 | --- | --- | --- |
-| 1 | [HeywoodGeblomi/cubical-nbe-lean](https://github.com/HeywoodGeblomi/cubical-nbe-lean) | `v0.1.0` |
-| 2 | [HeywoodGeblomi/proof-distance-lean](https://github.com/HeywoodGeblomi/proof-distance-lean) | `v0.1.0` |
-| 3 | [HeywoodGeblomi/nym0-search-gate](https://github.com/HeywoodGeblomi/nym0-search-gate) | `v0.1.0` |
-| 4 | [HeywoodGeblomi/z2-gauge-mi-probe](https://github.com/HeywoodGeblomi/z2-gauge-mi-probe) | `v0.1.0` |
+| 1 | [HeywoodGeblomi/proof-distance-lean](https://github.com/HeywoodGeblomi/proof-distance-lean) | `v0.1.0` |
+| 2 | [HeywoodGeblomi/z2-gauge-mi-probe](https://github.com/HeywoodGeblomi/z2-gauge-mi-probe) | `v0.1.0` |
+| 3 | [HeywoodGeblomi/cubical-nbe-lean](https://github.com/HeywoodGeblomi/cubical-nbe-lean) | `v0.1.0` |
+| 4 | [HeywoodGeblomi/nym0-search-gate](https://github.com/HeywoodGeblomi/nym0-search-gate) | `v0.1.0` |
 
 ## History
 
