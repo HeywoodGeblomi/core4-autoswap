@@ -623,30 +623,94 @@ def is_checksum(path: str) -> bool:
 EXCLUDED_ROW = re.compile(r"^\|\s*\x60([^\x60]+)\x60\s*\|")
 
 
-def parse_excluded(data: bytes) -> set[str]:
-    """Exact repo-root paths that an EXCLUDED.md lists as deliberately left out.
+def parse_excluded(data: bytes, base: str = "") -> dict[str, list[str]]:
+    """Paths an EXCLUDED.md lists as deliberately left out.
 
-    Only Markdown table rows whose first cell is one backticked path count.
-    Prose, directory names (trailing slash) and entries with glob characters
-    are ignored, so nothing is excluded by pattern.
+    Only Markdown table rows whose first cell is one backticked entry count.
+    Prose is never matched. Entries are anchored to the EXCLUDED.md location:
+    base is "" for the repo root, or the manifest folder for an EXCLUDED.md
+    next to a manifest.
+
+    Returns {"exact": [...], "folders": [...], "globs": [...]}.
+    A folder entry ends with "/" and covers only files under that exact folder.
+    A glob entry contains *, ? or [ and is matched fnmatch-style on the full
+    relative path, where * and ? do not cross "/" and ** (only when spelled
+    out) does.
     """
+    out: dict[str, list[str]] = {"exact": [], "folders": [], "globs": []}
     try:
         text = data.decode("utf-8")
     except UnicodeDecodeError:
-        return set()
-    found = set()
+        return out
     for line in text.splitlines():
         m = EXCLUDED_ROW.match(line.strip())
         if not m:
             continue
-        path = m.group(1).strip()
-        if path.startswith("./"):
-            path = path[2:]
-        if path.endswith("/") or any(c in path for c in "*?["):
+        entry = m.group(1).strip()
+        if entry.startswith("./"):
+            entry = entry[2:]
+        is_folder = entry.endswith("/")
+        core = entry[:-1] if is_folder else entry
+        if not safe_path(core):
             continue
-        if safe_path(path):
-            found.add(path)
-    return found
+        full = posixpath.join(base, core) if base else core
+        if is_folder:
+            out["folders"].append(full)
+        elif any(c in core for c in "*?["):
+            out["globs"].append(full)
+        else:
+            out["exact"].append(full)
+    return out
+
+
+def _glob_regex(pattern: str) -> "re.Pattern[str]":
+    parts = pattern.split("/")
+    rx = []
+    for i, seg in enumerate(parts):
+        if seg == "**":
+            rx.append("(?:.+)?" if i == len(parts) - 1 else "(?:[^/]+/)*")
+            continue
+        piece = ""
+        j = 0
+        while j < len(seg):
+            c = seg[j]
+            if c == "*":
+                piece += "[^/]*"
+            elif c == "?":
+                piece += "[^/]"
+            elif c == "[":
+                k = seg.find("]", j + 1)
+                if k == -1:
+                    piece += re.escape(c)
+                else:
+                    inner = seg[j + 1:k].replace("\\", "\\\\")
+                    if inner.startswith("!"):
+                        inner = "^" + inner[1:]
+                    piece += "[" + inner + "]"
+                    j = k
+            else:
+                piece += re.escape(c)
+            j += 1
+        rx.append(piece)
+        if i != len(parts) - 1:
+            rx.append("/")
+    return re.compile("^" + "".join(rx) + "$")
+
+
+def is_excluded(path: str, rules: dict[str, list[str]] | list[str] | None) -> bool:
+    if not rules:
+        return False
+    if isinstance(rules, list):  # older snapshots: exact paths only
+        return path in rules
+    if path in rules.get("exact", []):
+        return True
+    for folder in rules.get("folders", []):
+        if path.startswith(folder + "/"):
+            return True
+    for pattern in rules.get("globs", []):
+        if _glob_regex(pattern).match(path):
+            return True
+    return False
 
 
 def parse_checksums(data: bytes) -> list[tuple[str, str]]:
@@ -978,10 +1042,16 @@ def _evaluate(s: dict, slot: dict, d: ClearanceDecision, issue, wait):
             continue
         if not m.get("entries"):
             issue("CHECKSUM_INVALID", f"{kind}:{path}: no checksum entries")
-        excluded = set(s.get("excluded_paths") or []) if kind == "repo" else set()
+        excluded = (s.get("excluded_paths") or {}) if kind == "repo" else {}
         for entry in m.get("entries", []):
             target_path = entry["path"]
-            if target_path in excluded and target_path not in collection:
+            if kind == "repo" and target_path not in collection and "  (" in target_path:
+                # Tolerate "<hash>  <path>  (note)" only if the path part is a real file
+                # or an excluded path. The manifest file itself is not edited.
+                candidate = target_path.split("  (", 1)[0].rstrip()
+                if candidate and (candidate in collection or is_excluded(candidate, excluded)):
+                    target_path = candidate
+            if target_path not in collection and is_excluded(target_path, excluded):
                 # Listed in EXCLUDED.md and absent: skip. A present file is still verified.
                 continue
             f = check_file(target_path, collection, "checksummed file")
@@ -1382,7 +1452,7 @@ def collect_slot(api: GitHub, slot: dict) -> dict:
             add_manifest("repo", path, record(path), record)
 
         # Paths that a root or manifest-adjacent EXCLUDED.md lists as left out on purpose.
-        excluded: set[str] = set()
+        excluded: dict[str, set[str]] = {"exact": set(), "folders": set(), "globs": set()}
         excluded_files = {"EXCLUDED.md"}
         for m in manifests:
             if m["kind"] == "repo":
@@ -1392,8 +1462,21 @@ def collect_slot(api: GitHub, slot: dict) -> dict:
             if path in entries:
                 data = read_repo(path)
                 if data is not None:
-                    excluded |= parse_excluded(data)
-        s["excluded_paths"] = sorted(excluded)
+                    excl_base = posixpath.dirname(path)
+                    parsed = parse_excluded(data, excl_base)
+                    for key in excluded:
+                        excluded[key].update(parsed[key])
+        s["excluded_paths"] = {key: sorted(excluded[key]) for key in excluded}
+
+        # Load the path part of "<path>  (note)" entries so evaluation can see whether it exists.
+        for m in manifests:
+            if m["kind"] != "repo":
+                continue
+            for entry in m["entries"]:
+                if "  (" in entry["path"]:
+                    candidate = entry["path"].split("  (", 1)[0].rstrip()
+                    if candidate and safe_path(candidate):
+                        record(candidate)
 
         assets: dict[str, dict] = {}
         asset_data: dict[str, bytes] = {}
