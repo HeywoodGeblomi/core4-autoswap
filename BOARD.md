@@ -5,24 +5,21 @@
 
 | Slot | Repository | Status | Target | Commit | Review |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [HeywoodGeblomi/proof-distance-lean](https://github.com/HeywoodGeblomi/proof-distance-lean) | in_progress | `v0.1.0` | — | — |
-| 2 | [HeywoodGeblomi/z2-gauge-mi-probe](https://github.com/HeywoodGeblomi/z2-gauge-mi-probe) | in_progress | `v0.1.0` | — | — |
-| 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | cleared | `v0.1.0` | `7550528` | `INCOMING_UNAVAILABLE` |
-| 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | cleared | `v0.1.0` | `4250dec` | `INCOMING_UNAVAILABLE` |
+| 1 | [HeywoodGeblomi/cubical-nbe-lean](https://github.com/HeywoodGeblomi/cubical-nbe-lean) | in_progress | `v0.1.0` | — | — |
+| 2 | [HeywoodGeblomi/nym0-search-gate](https://github.com/HeywoodGeblomi/nym0-search-gate) | in_progress | `v0.1.0` | — | — |
+| 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | cleared | `v0.1.0` | `7550528` | `QUEUE_EMPTY` |
+| 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | cleared | `v0.1.0` | `4250dec` | `QUEUE_EMPTY` |
 
 ### Notes
 
-- Slot 1: Prepare proof-distance-lean for release v0.1.0 under the Core4 clearance gates.
-- Slot 2: Prepare z2-gauge-mi-probe for release v0.1.0 under the Core4 clearance gates.
+- Slot 1: Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates.
+- Slot 2: Prepare nym0-search-gate for release v0.1.0 under the Core4 clearance gates.
 - Slot 3: Released v0.1.0 at 7550528 (PR #5).
 - Slot 4: Released v0.1.0 at 4250dec (PR #5).
 
 ## Backlog
 
-| Order | Repository | Target |
-| --- | --- | --- |
-| 1 | [HeywoodGeblomi/cubical-nbe-lean](https://github.com/HeywoodGeblomi/cubical-nbe-lean) | `v0.1.0` |
-| 2 | [HeywoodGeblomi/nym0-search-gate](https://github.com/HeywoodGeblomi/nym0-search-gate) | `v0.1.0` |
+No repositories queued. Cleared slots remain in place until Heywood adds a successor.
 
 ## History
 
@@ -38,5 +35,7 @@
 | 4 | [HeywoodGeblomi/qwe-eg-lean](https://github.com/HeywoodGeblomi/qwe-eg-lean) | `v1.0.2` | `77d9e1c` | 2026-12-29 | HeywoodGeblomi/dcl-agent-memory-gate |
 | 1 | [HeywoodGeblomi/swap-distance-lean](https://github.com/HeywoodGeblomi/swap-distance-lean) | `v1.4` | `b03b7f8` | 2026-12-31 | HeywoodGeblomi/proof-distance-lean |
 | 2 | [HeywoodGeblomi/shulman-cubical-port](https://github.com/HeywoodGeblomi/shulman-cubical-port) | `v0.1.0` | `4569e1d` | 2026-12-31 | HeywoodGeblomi/z2-gauge-mi-probe |
+| 1 | [HeywoodGeblomi/proof-distance-lean](https://github.com/HeywoodGeblomi/proof-distance-lean) | `v0.1.0` | `4670b8b` | 2027-01-01 | HeywoodGeblomi/cubical-nbe-lean |
+| 2 | [HeywoodGeblomi/z2-gauge-mi-probe](https://github.com/HeywoodGeblomi/z2-gauge-mi-probe) | `v0.1.0` | `7a43023` | 2027-01-01 | HeywoodGeblomi/nym0-search-gate |
 
 README changes and upstream pull requests always require Heywood's explicit approval.
