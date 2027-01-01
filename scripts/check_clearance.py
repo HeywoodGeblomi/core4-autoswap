@@ -620,6 +620,35 @@ def is_checksum(path: str) -> bool:
     return name == "SHA256SUMS" or name.endswith(("-SHA256SUMS", "_SHA256SUMS", ".SHA256SUMS")) or name.endswith(".sha256")
 
 
+EXCLUDED_ROW = re.compile(r"^\|\s*\x60([^\x60]+)\x60\s*\|")
+
+
+def parse_excluded(data: bytes) -> set[str]:
+    """Exact repo-root paths that an EXCLUDED.md lists as deliberately left out.
+
+    Only Markdown table rows whose first cell is one backticked path count.
+    Prose, directory names (trailing slash) and entries with glob characters
+    are ignored, so nothing is excluded by pattern.
+    """
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return set()
+    found = set()
+    for line in text.splitlines():
+        m = EXCLUDED_ROW.match(line.strip())
+        if not m:
+            continue
+        path = m.group(1).strip()
+        if path.startswith("./"):
+            path = path[2:]
+        if path.endswith("/") or any(c in path for c in "*?["):
+            continue
+        if safe_path(path):
+            found.add(path)
+    return found
+
+
 def parse_checksums(data: bytes) -> list[tuple[str, str]]:
     try:
         text = data.decode("utf-8")
@@ -949,8 +978,12 @@ def _evaluate(s: dict, slot: dict, d: ClearanceDecision, issue, wait):
             continue
         if not m.get("entries"):
             issue("CHECKSUM_INVALID", f"{kind}:{path}: no checksum entries")
+        excluded = set(s.get("excluded_paths") or []) if kind == "repo" else set()
         for entry in m.get("entries", []):
             target_path = entry["path"]
+            if target_path in excluded and target_path not in collection:
+                # Listed in EXCLUDED.md and absent: skip. A present file is still verified.
+                continue
             f = check_file(target_path, collection, "checksummed file")
             if f is not None and f.get("sha256") != entry["sha256"]:
                 issue("CHECKSUM_MISMATCH", f"{kind}:{path}: checksum mismatch for {target_path}")
@@ -1347,6 +1380,20 @@ def collect_slot(api: GitHub, slot: dict) -> dict:
 
         for path in sorted(set(p for p in entries if is_checksum(p)) | set(slot["required_checksums"])):
             add_manifest("repo", path, record(path), record)
+
+        # Paths that a root or manifest-adjacent EXCLUDED.md lists as left out on purpose.
+        excluded: set[str] = set()
+        excluded_files = {"EXCLUDED.md"}
+        for m in manifests:
+            if m["kind"] == "repo":
+                parent = posixpath.dirname(m["path"])
+                excluded_files.add(posixpath.join(parent, "EXCLUDED.md") if parent else "EXCLUDED.md")
+        for path in sorted(excluded_files):
+            if path in entries:
+                data = read_repo(path)
+                if data is not None:
+                    excluded |= parse_excluded(data)
+        s["excluded_paths"] = sorted(excluded)
 
         assets: dict[str, dict] = {}
         asset_data: dict[str, bytes] = {}

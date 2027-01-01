@@ -501,6 +501,56 @@ class ClearanceTests(Base):
         self.assertReview("REPOSITORY_ARCHIVED")
 
 
+
+class ExcludedManifestTests(Base):
+    """Missing files listed in EXCLUDED.md are skipped; everything else still fails."""
+
+    BT = chr(96)
+
+    def excluded_md(self, *paths, extra=""):
+        rows = "".join("| " + self.BT + p + self.BT + " | left out |\n" for p in paths)
+        return ("# Excluded\n\n| File | Reason |\n|---|---|\n" + rows + extra).encode()
+
+    def add_missing(self, manifest_index, path):
+        self.s["manifests"][manifest_index]["entries"].append({"path": path, "sha256": "0" * 64})
+
+    def missing_details(self):
+        return [d for d in self.decide().details if d.startswith("ARTIFACT_MISSING")]
+
+    def test_excluded_missing_path_is_skipped(self):
+        self.add_missing(0, "big/model.bin")
+        self.s["excluded_paths"] = sorted(cc.parse_excluded(self.excluded_md("big/model.bin")))
+        d = self.decide()
+        self.assertEqual(d.decision, cc.CLEAR, d.details)
+
+    def test_non_excluded_missing_path_still_fails(self):
+        self.add_missing(0, "big/model.bin")
+        self.add_missing(0, "other/missing.txt")
+        self.s["excluded_paths"] = sorted(cc.parse_excluded(self.excluded_md("big/model.bin")))
+        d = self.assertReview("ARTIFACT_MISSING")
+        missing = [x for x in d.details if x.startswith("ARTIFACT_MISSING")]
+        self.assertEqual(len(missing), 1, missing)
+        self.assertIn("other/missing.txt", missing[0])
+
+    def test_no_excluded_file_means_no_change(self):
+        self.add_missing(0, "big/model.bin")
+        self.assertNotIn("excluded_paths", self.s)
+        self.assertReview("ARTIFACT_MISSING")
+        self.s["excluded_paths"] = sorted(cc.parse_excluded(b""))
+        self.assertReview("ARTIFACT_MISSING")
+
+    def test_excluded_path_that_is_present_is_still_verified(self):
+        self.s["manifests"][0]["entries"].append({"path": "spec/export.json", "sha256": "1" * 64})
+        self.s["excluded_paths"] = ["spec/export.json"]
+        self.assertReview("CHECKSUM_MISMATCH")
+
+    def test_parse_excluded_reads_only_exact_table_paths(self):
+        data = self.excluded_md(
+            "v1_6/bin/tool", "./v1_6/out/a.log", "baseline_*", "out_dev/", "../escape",
+            extra="Restore with " + self.BT + "scripts/fetch.sh" + self.BT + " or from " + self.BT + "figures/" + self.BT + ".\n",
+        )
+        self.assertEqual(cc.parse_excluded(data), {"v1_6/bin/tool", "v1_6/out/a.log"})
+
 class SwapTests(Base):
     def test_clean_swap_promotes_fifo_and_preserves_inputs(self):
         original = copy.deepcopy(self.r)
