@@ -7,17 +7,17 @@ create_kickoff_issues = true
 [[slots]]
 attestation_assets = []
 cycle = 1
-entered_at = "2026-12-31T15:09:06Z"
+entered_at = "2027-01-01T15:20:28Z"
 id = 1
-notes = "Prepare proof-distance-lean for release v0.1.0 under the Core4 clearance gates."
+notes = "Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates."
 pending_actions = []
-repo = "HeywoodGeblomi/proof-distance-lean"
+repo = "HeywoodGeblomi/cubical-nbe-lean"
 require_attestation = false
 require_checksums = true
 required_checks = ["lake build"]
 required_checksums = []
 required_rulesets = []
-spec_files = ["Extract.lean", "lakefile.toml", "lean-toolchain"]
+spec_files = ["Kernel2.lean", "lakefile.lean", "lean-toolchain"]
 status = "in_progress"
 target_tag = "v0.1.0"
 visibility = "public"
@@ -25,17 +25,17 @@ visibility = "public"
 [[slots]]
 attestation_assets = []
 cycle = 1
-entered_at = "2026-12-31T14:03:42Z"
+entered_at = "2027-01-01T14:17:13Z"
 id = 2
-notes = "Prepare z2-gauge-mi-probe for release v0.1.0 under the Core4 clearance gates."
+notes = "Prepare nym0-search-gate for release v0.1.0 under the Core4 clearance gates."
 pending_actions = []
-repo = "HeywoodGeblomi/z2-gauge-mi-probe"
+repo = "HeywoodGeblomi/nym0-search-gate"
 require_attestation = false
 require_checksums = true
-required_checks = ["Python verification", "Docker build and verification"]
-required_checksums = ["SHA256SUMS"]
+required_checks = ["verify package"]
+required_checksums = ["v1_6/SHA256SUMS"]
 required_rulesets = []
-spec_files = ["probe.py", "verify.py", "requirements.txt"]
+spec_files = ["v1_6/PREREG.md", "v1_6/verify_package.sh", "v1_6/RESULTS.md"]
 status = "in_progress"
 target_tag = "v0.1.0"
 visibility = "public"
@@ -54,7 +54,7 @@ require_checksums = true
 required_checks = ["lake build + kernel axiom check"]
 required_checksums = ["SHA256SUMS"]
 required_rulesets = []
-review_codes = ["INCOMING_UNAVAILABLE"]
+review_codes = ["QUEUE_EMPTY"]
 spec_files = ["CWLean/Spec.lean", "lakefile.toml", "lean-toolchain"]
 status = "cleared"
 target_tag = "v0.1.0"
@@ -74,39 +74,13 @@ require_checksums = true
 required_checks = ["unit"]
 required_checksums = []
 required_rulesets = []
-review_codes = ["INCOMING_UNAVAILABLE"]
+review_codes = ["QUEUE_EMPTY"]
 spec_files = ["dcl.py", "llm_gate.py", "requirements.txt"]
 status = "cleared"
 target_tag = "v0.1.0"
 visibility = "public"
 
-[[queue]]
-attestation_assets = []
-notes = "Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates."
-pending_actions = []
-repo = "HeywoodGeblomi/cubical-nbe-lean"
-require_attestation = false
-require_checksums = true
-required_checks = ["lake build"]
-required_checksums = []
-required_rulesets = []
-spec_files = ["Kernel2.lean", "lakefile.lean", "lean-toolchain"]
-target_tag = "v0.1.0"
-visibility = "public"
-
-[[queue]]
-attestation_assets = []
-notes = "Prepare nym0-search-gate for release v0.1.0 under the Core4 clearance gates."
-pending_actions = []
-repo = "HeywoodGeblomi/nym0-search-gate"
-require_attestation = false
-require_checksums = true
-required_checks = ["verify package"]
-required_checksums = ["v1_6/SHA256SUMS"]
-required_rulesets = []
-spec_files = ["v1_6/PREREG.md", "v1_6/verify_package.sh", "v1_6/RESULTS.md"]
-target_tag = "v0.1.0"
-visibility = "public"
+# Ordered backlog is empty. Add [[queue]] entries for Heywood's next picks.
 
 [[history]]
 cleared_on = "2026-12-28"
@@ -187,5 +161,23 @@ commit = "4569e1d9bf1145602605b8c29b6de7a682cac216"
 event_id = "b9274a6787e47fba80f4a717"
 promoted_to = "HeywoodGeblomi/z2-gauge-mi-probe"
 repo = "HeywoodGeblomi/shulman-cubical-port"
+slot = 2
+tag = "v0.1.0"
+
+[[history]]
+cleared_on = "2027-01-01"
+commit = "4670b8bb9127bb4984deec3b52f2e72c47dd6481"
+event_id = "40cab72908bca1e313ca803b"
+promoted_to = "HeywoodGeblomi/cubical-nbe-lean"
+repo = "HeywoodGeblomi/proof-distance-lean"
+slot = 1
+tag = "v0.1.0"
+
+[[history]]
+cleared_on = "2027-01-01"
+commit = "7a43023a666ceeb0ab821624443fd435e2d6fc1e"
+event_id = "561922f6c9987ebab9d4b50a"
+promoted_to = "HeywoodGeblomi/nym0-search-gate"
+repo = "HeywoodGeblomi/z2-gauge-mi-probe"
 slot = 2
 tag = "v0.1.0"
