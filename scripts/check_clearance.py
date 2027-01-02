@@ -133,6 +133,31 @@ class _FallbackTOML:
         c = self.peek()
         if c in ('"', "'"):
             return self.string()
+        if c == "{":
+            self.i += 1
+            table: dict[str, Any] = {}
+            self.ws()
+            if self.peek() == "}":
+                self.i += 1
+                return table
+            while True:
+                self.ws()
+                k = self.key()
+                self.ws()
+                if self.peek() != "=":
+                    self.fail("expected '=' in inline table")
+                self.i += 1
+                if k in table:
+                    self.fail(f"duplicate key {k} in inline table")
+                table[k] = self.value()
+                self.ws()
+                if self.peek() == ",":
+                    self.i += 1
+                    continue
+                if self.peek() == "}":
+                    self.i += 1
+                    return table
+                self.fail("expected ',' or '}' in inline table")
         if c == "[":
             self.i += 1
             arr = []
@@ -295,7 +320,7 @@ PROJECT_REQUIRED = {
     "spec_files", "required_checksums", "require_checksums", "require_attestation",
     "attestation_assets", "pending_actions", "notes",
 }
-PROJECT_OPTIONAL = {"core4_pr_label"}
+PROJECT_OPTIONAL = {"core4_pr_label", "excluded_missing"}
 
 
 def _project(p: dict, where: str, owner: str):
@@ -323,6 +348,28 @@ def _project(p: dict, where: str, owner: str):
     _str(p["notes"], where + ".notes", empty=True)
     if "core4_pr_label" in p:
         _str(p["core4_pr_label"], where + ".core4_pr_label")
+    if "excluded_missing" in p:
+        entries = p["excluded_missing"]
+        if not isinstance(entries, list):
+            raise ConfigError(f"{where}.excluded_missing: expected array of inline tables")
+        for n, e in enumerate(entries):
+            ew = f"{where}.excluded_missing[{n}]"
+            if not isinstance(e, dict):
+                raise ConfigError(f"{ew}: expected inline table with path and reason")
+            extra = set(e) - {"path", "reason"}
+            if extra:
+                raise ConfigError(f"{ew}: unknown keys {sorted(extra)}")
+            if "reason" not in e or not isinstance(e["reason"], str) or not e["reason"].strip():
+                raise ConfigError(f"{ew}.reason: a non-empty reason is required")
+            path = e.get("path")
+            if not isinstance(path, str) or not path.strip():
+                raise ConfigError(f"{ew}.path: expected a non-empty path")
+            core = path[2:] if path.startswith("./") else path
+            core = core[:-1] if core.endswith("/") else core
+            if not safe_path(core):
+                raise ConfigError(f"{ew}.path: unsafe path {path!r}")
+            if core.strip("*") == "" or core in ("**",):
+                raise ConfigError(f"{ew}.path: refusing a root-wide pattern {path!r}")
 
 
 def validate_roster(roster: Any) -> dict:
@@ -440,6 +487,8 @@ def _toml_value(v: Any) -> str:
         return json.dumps(v, ensure_ascii=False).replace("\x7f", "\\u007f")
     if isinstance(v, list):
         return "[" + ", ".join(_toml_value(x) for x in v) + "]"
+    if isinstance(v, dict):
+        return "{ " + ", ".join(f"{k} = {_toml_value(x)}" for k, x in v.items()) + " }"
     raise ConfigError(f"cannot serialize {type(v).__name__}")
 
 
@@ -695,6 +744,33 @@ def _glob_regex(pattern: str) -> "re.Pattern[str]":
         if i != len(parts) - 1:
             rx.append("/")
     return re.compile("^" + "".join(rx) + "$")
+
+
+def roster_exclusions(slot: dict) -> dict[str, list[str]]:
+    """Classify a roster entry's excluded_missing list, anchored to the repo root."""
+    out: dict[str, list[str]] = {"exact": [], "folders": [], "globs": []}
+    for e in slot.get("excluded_missing") or []:
+        entry = e["path"].strip()
+        if entry.startswith("./"):
+            entry = entry[2:]
+        if entry.endswith("/"):
+            out["folders"].append(entry[:-1])
+        elif any(c in entry for c in "*?["):
+            out["globs"].append(entry)
+        else:
+            out["exact"].append(entry)
+    return out
+
+
+def merge_exclusions(a: dict | list | None, b: dict[str, list[str]]) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {"exact": [], "folders": [], "globs": []}
+    for src in (a, b):
+        if isinstance(src, list):
+            out["exact"].extend(src)
+        elif isinstance(src, dict):
+            for key in out:
+                out[key].extend(src.get(key, []))
+    return out
 
 
 def is_excluded(path: str, rules: dict[str, list[str]] | list[str] | None) -> bool:
@@ -1042,7 +1118,7 @@ def _evaluate(s: dict, slot: dict, d: ClearanceDecision, issue, wait):
             continue
         if not m.get("entries"):
             issue("CHECKSUM_INVALID", f"{kind}:{path}: no checksum entries")
-        excluded = (s.get("excluded_paths") or {}) if kind == "repo" else {}
+        excluded = merge_exclusions(s.get("excluded_paths"), roster_exclusions(slot)) if kind == "repo" else {}
         for entry in m.get("entries", []):
             target_path = entry["path"]
             if kind == "repo" and target_path not in collection and "  (" in target_path:

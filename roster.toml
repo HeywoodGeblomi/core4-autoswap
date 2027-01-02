@@ -40,6 +40,26 @@ status = "in_progress"
 target_tag = "v0.1.0"
 visibility = "public"
 
+# excluded_missing: per-repo list of paths that frozen checksum manifests list but the repo
+# deliberately does not contain. Each entry needs a non-empty reason. Paths are anchored to the
+# repo root; a folder entry (trailing /) covers only files under that folder; * and ? do not
+# cross /, and ** only when written out. Entries only suppress ARTIFACT_MISSING for absent
+# files; a file that exists is still checksum-verified.
+excluded_missing = [
+  { path = "v1_6/baseline_v1_4/", reason = "EXCLUDED.md 'Out of scope': older baseline copies run for comparison (baseline_*)." },
+  { path = "v1_6/baseline_v1_5/", reason = "EXCLUDED.md 'Out of scope': older baseline copies run for comparison (baseline_*)." },
+  { path = "v1_6/front/target/", reason = "EXCLUDED.md 'Out of scope': Rust build output (front/target/)." },
+  { path = "v1_6/out/fs_tamper_root/", reason = "EXCLUDED.md 'Out of scope': the tamper-test fixture tree (out/fs_tamper_root/)." },
+  { path = "v1_6/models/encoder/onnx__model.onnx", reason = "EXCLUDED.md 'Never included': the all-MiniLM-L6-v2 ONNX file (90 MB), fetched at a pinned revision; SLIM_README.txt also lists it as left out of the slim package." },
+  { path = "v1_6/models/encoder_f32.bin", reason = "SLIM_README.txt: the Rust encoder weight table (about 90 MB) is left out of the slim package; frozen v1_6 manifests still list it." },
+  { path = "v1_6/models/verb_gloss_f32.bin", reason = "SLIM_README.txt: the WordNet gloss vectors (13 MB) are left out of the slim package; frozen v1_6 manifests still list it." },
+  { path = "history/v1_3/", reason = "EXCLUDED.md does not name the history/ folders; they hold earlier versions' frozen manifests, whose listed files were left out of git the same way." },
+  { path = "history/v1_4/", reason = "EXCLUDED.md does not name the history/ folders; they hold earlier versions' frozen manifests, whose listed files were left out of git the same way." },
+  { path = "history/v1_5/", reason = "EXCLUDED.md does not name the history/ folders; they hold earlier versions' frozen manifests, whose listed files were left out of git the same way." },
+  { path = "testsets/search_gate_v1_5_testset.tar.gz", reason = "Listed in testsets/TARBALLS.sha256 but not committed; EXCLUDED.md does not name the testset tarballs. The unpacked testset is in git and its own SHA256SUMS verifies." },
+  { path = "testsets/search_gate_v1_6_testset.tar.gz", reason = "Listed in testsets/TARBALLS.sha256 but not committed; EXCLUDED.md does not name the testset tarballs. The unpacked testset is in git and its own SHA256SUMS verifies." },
+]
+
 [[slots]]
 attestation_assets = []
 cycle = 1

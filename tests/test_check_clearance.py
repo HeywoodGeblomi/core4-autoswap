@@ -626,6 +626,73 @@ class ExcludedManifestTests(Base):
             {"path": "figures/missing.png  (copy of src/a.png)", "sha256": "2" * 64})
         self.assertReview("ARTIFACT_MISSING")
 
+
+class RosterExclusionTests(Base):
+    """Per-repo excluded_missing entries in roster.toml."""
+
+    def add_missing(self, path):
+        self.s["manifests"][0]["entries"].append({"path": path, "sha256": "0" * 64})
+
+    def missing(self):
+        return [d for d in self.decide().details if d.startswith("ARTIFACT_MISSING")]
+
+    def decide(self):
+        return cc.evaluate_slot(self.s)
+
+    def set_roster_exclusions(self, entries):
+        self.s["slot"]["excluded_missing"] = entries
+
+    def test_roster_exclusion_is_skipped(self):
+        self.add_missing("history/v1_3/bin/tool")
+        self.add_missing("v1_6/baseline_v1_4/run.log")
+        self.set_roster_exclusions([
+            {"path": "history/v1_3/", "reason": "history folder not in git"},
+            {"path": "v1_6/baseline_*/**", "reason": "baseline copies out of scope"},
+        ])
+        d = self.decide()
+        self.assertEqual(d.decision, cc.CLEAR, d.details)
+
+    def test_missing_reason_is_rejected(self):
+        for bad in ([{"path": "history/v1_3/"}], [{"path": "history/v1_3/", "reason": "  "}],
+                    [{"path": "history/v1_3/", "reason": 3}]):
+            r = roster_fixture()
+            r["slots"][0]["excluded_missing"] = bad
+            with self.assertRaises(cc.ConfigError):
+                cc.validate_roster(r)
+        r = roster_fixture()
+        r["slots"][0]["excluded_missing"] = [{"path": "**", "reason": "too broad"}]
+        with self.assertRaises(cc.ConfigError):
+            cc.validate_roster(r)
+
+    def test_non_excluded_missing_file_still_fails(self):
+        self.add_missing("history/v1_3/bin/tool")
+        self.add_missing("other/missing.txt")
+        self.set_roster_exclusions([{"path": "history/v1_3/", "reason": "history folder not in git"}])
+        self.assertReview("ARTIFACT_MISSING")
+        self.assertEqual(len(self.missing()), 1, self.missing())
+        self.assertIn("other/missing.txt", self.missing()[0])
+
+    def test_excluded_but_present_file_is_still_verified(self):
+        self.s["manifests"][0]["entries"].append({"path": "spec/export.json", "sha256": "1" * 64})
+        self.set_roster_exclusions([{"path": "spec/", "reason": "listed"}])
+        self.assertReview("CHECKSUM_MISMATCH")
+
+    def test_roster_glob_star_does_not_cross_slash(self):
+        self.add_missing("baseline_v1_4/bin/tool")
+        self.set_roster_exclusions([{"path": "baseline_*", "reason": "baseline copies"}])
+        self.assertReview("ARTIFACT_MISSING")
+        self.assertEqual(len(self.missing()), 1)
+
+    def test_inline_tables_parse_in_both_parsers_and_round_trip(self):
+        r = roster_fixture()
+        r["slots"][1]["excluded_missing"] = [{"path": "history/v1_3/", "reason": "not in git"}]
+        text = cc.dump_roster(r)
+        self.assertIn('excluded_missing = [{ path = "history/v1_3/", reason = "not in git" }]', text)
+        for fb in (False, True):
+            self.assertEqual(cc.parse_roster(text, force_fallback=fb), cc.parse_roster(text))
+            parsed = cc.parse_roster(text, force_fallback=fb)
+            self.assertEqual(parsed["slots"][1]["excluded_missing"], r["slots"][1]["excluded_missing"])
+
 class SwapTests(Base):
     def test_clean_swap_promotes_fifo_and_preserves_inputs(self):
         original = copy.deepcopy(self.r)
