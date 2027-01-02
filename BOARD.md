@@ -5,8 +5,8 @@
 
 | Slot | Repository | Status | Target | Commit | Review |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [HeywoodGeblomi/cubical-nbe-lean](https://github.com/HeywoodGeblomi/cubical-nbe-lean) | in_progress | `v0.1.1` | — | — |
-| 2 | [HeywoodGeblomi/nym0-search-gate](https://github.com/HeywoodGeblomi/nym0-search-gate) | in_progress | `v0.1.1` | — | — |
+| 1 | [HeywoodGeblomi/cubical-nbe-lean](https://github.com/HeywoodGeblomi/cubical-nbe-lean) | cleared | `v0.1.1` | `f01853b` | `QUEUE_EMPTY` |
+| 2 | [HeywoodGeblomi/nym0-search-gate](https://github.com/HeywoodGeblomi/nym0-search-gate) | cleared | `v0.1.1` | `8291da8` | `QUEUE_EMPTY` |
 | 3 | [HeywoodGeblomi/cw-lean](https://github.com/HeywoodGeblomi/cw-lean) | cleared | `v0.2.0` | `62cb782` | `QUEUE_EMPTY` |
 | 4 | [HeywoodGeblomi/dcl-agent-memory-gate](https://github.com/HeywoodGeblomi/dcl-agent-memory-gate) | cleared | `v0.1.0` | `4250dec` | `QUEUE_EMPTY` |
 
