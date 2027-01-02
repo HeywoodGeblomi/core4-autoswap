@@ -9,7 +9,7 @@ attestation_assets = []
 cycle = 1
 entered_at = "2027-01-01T15:20:28Z"
 id = 1
-notes = "Prepare cubical-nbe-lean for release v0.1.0 under the Core4 clearance gates."
+notes = "Prepare cubical-nbe-lean for release v0.1.1 under the Core4 clearance gates."
 pending_actions = []
 repo = "HeywoodGeblomi/cubical-nbe-lean"
 require_attestation = false
@@ -19,7 +19,7 @@ required_checksums = []
 required_rulesets = []
 spec_files = ["Kernel2.lean", "lakefile.lean", "lean-toolchain"]
 status = "in_progress"
-target_tag = "v0.1.0"
+target_tag = "v0.1.1"
 visibility = "public"
 
 [[slots]]
