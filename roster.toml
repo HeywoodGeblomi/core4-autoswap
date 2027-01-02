@@ -37,7 +37,7 @@ required_checksums = ["SHA256SUMS"]
 required_rulesets = []
 spec_files = ["v1_6/PREREG.md", "v1_6/verify_package.sh", "v1_6/RESULTS.md"]
 status = "in_progress"
-target_tag = "v0.1.0"
+target_tag = "v0.1.1"
 visibility = "public"
 
 # excluded_missing: per-repo list of paths that frozen checksum manifests list but the repo
@@ -77,7 +77,7 @@ required_rulesets = []
 review_codes = ["QUEUE_EMPTY"]
 spec_files = ["CWLean/Spec.lean", "lakefile.toml", "lean-toolchain"]
 status = "cleared"
-target_tag = "v0.1.0"
+target_tag = "v0.2.0"
 visibility = "public"
 
 [[slots]]
